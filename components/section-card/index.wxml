@@ -1,0 +1,12 @@
+<view class="section-card card">
+  <view class="section-card-title">{{title}}</view>
+  <view class="section-card-intro">{{intro}}</view>
+  <view class="bullet-list">
+    <block wx:for="{{bullets}}" wx:key="*this">
+      <view class="bullet-item">
+        <view class="bullet-dot"></view>
+        <text class="bullet-text">{{item}}</text>
+      </view>
+    </block>
+  </view>
+</view>

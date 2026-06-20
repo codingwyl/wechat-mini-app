@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "考次详情",
+  "usingComponents": {
+    "role-switch": "/components/role-switch/index",
+    "section-card": "/components/section-card/index"
+  }
+}

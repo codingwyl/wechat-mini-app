@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "试卷分析伴学站",
+  "usingComponents": {
+    "mini-tabbar": "/components/mini-tabbar/index"
+  }
+}

@@ -1,0 +1,10 @@
+<view class="material-card card">
+  <view class="material-name">{{title}}</view>
+  <view class="material-desc">{{description}}</view>
+  <view class="chip-row material-tags">
+    <block wx:for="{{tags}}" wx:key="*this">
+      <view class="chip">{{item}}</view>
+    </block>
+  </view>
+  <view class="material-file">来源文件：{{filename}}</view>
+</view>

@@ -1,0 +1,16 @@
+:root,
+page {
+  --paper: #f6efe4;
+  --paper-deep: #eadfce;
+  --paper-strong: #dfcfb8;
+  --ink: #211a16;
+  --ink-soft: #5f5349;
+  --accent: #8f2f24;
+  --accent-soft: #c96d57;
+  --accent-forest: #28595a;
+  --line: rgba(33, 26, 22, 0.1);
+  --shadow: 0 24rpx 80rpx rgba(40, 22, 15, 0.08);
+  --radius-xl: 36rpx;
+  --radius-lg: 24rpx;
+  --radius-md: 18rpx;
+}

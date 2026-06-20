@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/library/index",
+    "pages/case-detail/index",
+    "pages/material/index",
+    "pages/me/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "学数学不",
+    "navigationBarBackgroundColor": "#f6efe4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6efe4",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

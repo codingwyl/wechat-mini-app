@@ -1,0 +1,7 @@
+<view class="switch-shell">
+  <block wx:for="{{tabs}}" wx:key="value">
+    <view class="switch-item {{current === item.value ? 'switch-active' : ''}}" data-value="{{item.value}}" bindtap="handleTap">
+      <text class="switch-label">{{item.label}}</text>
+    </view>
+  </block>
+</view>

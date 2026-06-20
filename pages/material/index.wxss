@@ -1,0 +1,42 @@
+.material-hero {
+  padding: 28rpx;
+}
+
+.material-title {
+  margin-top: 16rpx;
+  font-size: 46rpx;
+  line-height: 1.1;
+}
+
+.material-copy {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.72;
+  color: #62564c;
+}
+
+.material-switch {
+  margin-top: 22rpx;
+}
+
+.group-stack {
+  margin-top: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.group-card {
+  padding: 24rpx;
+}
+
+.group-title {
+  font-size: 34rpx;
+}
+
+.group-list {
+  margin-top: 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}

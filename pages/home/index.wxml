@@ -1,0 +1,59 @@
+<view class="page-shell with-tabbar home-page">
+  <view class="hero card">
+    <view class="hero-noise"></view>
+    <view class="eyebrow">XUE SHU XUE BU</view>
+    <view class="hero-title display-title">文章讲不完的，按考次在这里继续看。</view>
+    <view class="hero-copy">
+      这不是资料堆放页，而是把同一场考试重组给家长和学生看的伴学站。
+    </view>
+    <view class="chip-row hero-tags">
+      <block wx:for="{{hotTags}}" wx:key="*this">
+        <view class="chip">{{item}}</view>
+      </block>
+    </view>
+    <view class="hero-actions">
+      <view class="hero-link" bindtap="handleOpenMe">查看我的收藏</view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="eyebrow">START HERE</view>
+    <view class="section-title">先按你要看的资料类型进入</view>
+    <view class="section-copy">首版先把试卷分析和考情分析这两类最有价值的深度资料承接起来。</view>
+  </view>
+
+  <view class="entry-list">
+    <block wx:for="{{quickEntries}}" wx:key="key">
+      <view class="entry-card card" data-type="{{item.key}}" bindtap="handleEntryTap">
+        <view class="entry-topline"></view>
+        <view class="entry-title display-title">{{item.title}}</view>
+        <view class="entry-copy">{{item.description}}</view>
+        <view class="entry-footer">
+          <text class="entry-action">进入资料库</text>
+          <text class="entry-arrow">↗</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="section-head featured-head">
+    <view class="eyebrow">FEATURED CASES</view>
+    <view class="section-title">先从这些已经重组好的考次开始</view>
+  </view>
+
+  <view class="featured-list">
+    <block wx:for="{{featuredCases}}" wx:key="id">
+      <view class="featured-card card" data-id="{{item.id}}" bindtap="handleCaseTap">
+        <view class="featured-meta meta-row">
+          <text class="meta-pill">{{item.typeLabel}}</text>
+          <text class="meta-pill">{{item.grade}}</text>
+          <text class="meta-pill">{{item.region}}</text>
+        </view>
+        <view class="featured-title display-title">{{item.title}}</view>
+        <view class="featured-copy">{{item.featuredReason}}</view>
+      </view>
+    </block>
+  </view>
+
+  <mini-tabbar current="home"></mini-tabbar>
+</view>

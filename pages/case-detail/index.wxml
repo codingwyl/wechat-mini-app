@@ -1,0 +1,40 @@
+<block wx:if="{{examCase}}">
+  <view class="page-shell detail-page">
+    <view class="detail-hero card">
+      <view class="eyebrow">{{examCase.typeLabel}}</view>
+      <view class="detail-title display-title">{{examCase.title}}</view>
+      <view class="detail-copy">{{examCase.subtitle}}</view>
+      <view class="meta-row detail-meta">
+        <text class="meta-pill">{{examCase.grade}}</text>
+        <text class="meta-pill">{{examCase.region}}</text>
+        <text class="meta-pill">{{examCase.examStage}}</text>
+        <text class="meta-pill">{{examCase.date}}</text>
+      </view>
+      <view class="detail-actions">
+        <view class="detail-button detail-button-primary" bindtap="handleOpenMaterials">查看资料页</view>
+        <view class="detail-button detail-button-ghost" bindtap="handleToggleFavorite">{{favorite ? '取消收藏' : '加入收藏'}}</view>
+      </view>
+    </view>
+
+    <view class="signal-card card">
+      <view class="signal-kicker">{{examCase.heroLabel}}</view>
+      <view class="signal-main display-title">{{examCase.heroValue}}</view>
+      <view class="signal-copy">源目录：{{examCase.sourceDir}}</view>
+    </view>
+
+    <view class="role-strip">
+      <role-switch tabs="{{roleTabs}}" current="{{currentRole}}" bind:change="handleRoleChange"></role-switch>
+    </view>
+
+    <view class="current-head card">
+      <view class="section-title">{{currentHeadline}}</view>
+      <view class="section-copy">{{currentSummary}}</view>
+    </view>
+
+    <view class="section-stack">
+      <block wx:for="{{currentSections}}" wx:key="title">
+        <section-card title="{{item.title}}" intro="{{item.intro}}" bullets="{{item.bullets}}"></section-card>
+      </block>
+    </view>
+  </view>
+</block>

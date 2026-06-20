@@ -1,0 +1,16 @@
+.empty-shell {
+  padding: 34rpx 28rpx;
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 34rpx;
+  color: #2a1f18;
+}
+
+.empty-copy {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.72;
+  color: #6a5c52;
+}

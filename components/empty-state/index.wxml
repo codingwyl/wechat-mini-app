@@ -1,0 +1,4 @@
+<view class="empty-shell card">
+  <view class="empty-title display-title">{{title}}</view>
+  <view class="empty-copy">{{copy}}</view>
+</view>

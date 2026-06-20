@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "配套资料",
+  "usingComponents": {
+    "role-switch": "/components/role-switch/index",
+    "material-card": "/components/material-card/index",
+    "empty-state": "/components/empty-state/index"
+  }
+}

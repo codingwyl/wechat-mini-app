@@ -1,0 +1,10 @@
+{
+  "name": "wechat-mini-app",
+  "version": "1.0.0",
+  "description": "学数学不 · 试卷分析伴学站 - 微信小程序",
+  "private": true,
+  "scripts": {
+    "data:sync": "python3 scripts/sync_selected_cases.py",
+    "data:catalog": "python3 scripts/build_case_catalog.py"
+  }
+}

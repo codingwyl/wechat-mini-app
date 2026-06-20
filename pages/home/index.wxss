@@ -1,0 +1,131 @@
+.hero {
+  padding: 34rpx 30rpx 36rpx;
+}
+
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, rgba(143, 47, 36, 0.06), transparent 40%),
+    radial-gradient(circle at 20% 15%, rgba(201, 109, 87, 0.16), transparent 24%),
+    radial-gradient(circle at 85% 18%, rgba(33, 26, 22, 0.08), transparent 16%);
+  pointer-events: none;
+}
+
+.hero-title {
+  position: relative;
+  margin-top: 18rpx;
+  font-size: 58rpx;
+  line-height: 1.08;
+  color: #241814;
+}
+
+.hero-copy {
+  position: relative;
+  margin-top: 22rpx;
+  max-width: 610rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+  color: #5a4e44;
+}
+
+.hero-tags {
+  position: relative;
+  margin-top: 28rpx;
+}
+
+.hero-actions {
+  position: relative;
+  margin-top: 28rpx;
+}
+
+.hero-link {
+  display: inline-flex;
+  padding: 16rpx 24rpx;
+  border-radius: 999rpx;
+  background: rgba(143, 47, 36, 0.1);
+  color: #8f2f24;
+  font-size: 24rpx;
+}
+
+.section-head {
+  margin-top: 38rpx;
+  padding: 0 6rpx;
+}
+
+.entry-list {
+  margin-top: 18rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.featured-head {
+  margin-top: 44rpx;
+}
+
+.featured-list {
+  margin-top: 18rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.featured-card {
+  padding: 24rpx 26rpx;
+}
+
+.featured-title {
+  margin-top: 16rpx;
+  font-size: 36rpx;
+  line-height: 1.26;
+}
+
+.featured-copy {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.72;
+  color: #65574d;
+}
+
+.entry-card {
+  padding: 28rpx;
+}
+
+.entry-topline {
+  width: 128rpx;
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #8f2f24 0%, #d08061 100%);
+}
+
+.entry-title {
+  margin-top: 18rpx;
+  font-size: 42rpx;
+  line-height: 1.2;
+}
+
+.entry-copy {
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  line-height: 1.72;
+  color: #65574d;
+}
+
+.entry-footer {
+  margin-top: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.entry-action {
+  font-size: 22rpx;
+  letter-spacing: 4rpx;
+  color: #8f2f24;
+}
+
+.entry-arrow {
+  font-size: 34rpx;
+  color: #8f2f24;
+}

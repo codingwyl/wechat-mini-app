@@ -1,0 +1,51 @@
+<view class="page-shell with-tabbar me-page">
+  <view class="me-hero card">
+    <view class="eyebrow">MY SPACE</view>
+    <view class="me-title display-title">收藏和最近查看，都先保存在本机。</view>
+    <view class="me-copy">首版不接云同步，先确保低成本和稳定使用。</view>
+  </view>
+
+  <view class="me-section">
+    <view class="section-title">我的收藏</view>
+    <block wx:if="{{favorites.length}}">
+      <view class="me-list">
+        <block wx:for="{{favorites}}" wx:key="id">
+          <view class="me-card card" data-id="{{item.id}}" bindtap="handleCaseTap">
+            <view class="meta-row">
+              <text class="meta-pill">{{item.typeLabel}}</text>
+              <text class="meta-pill">{{item.grade}}</text>
+            </view>
+            <view class="me-card-title display-title">{{item.title}}</view>
+            <view class="me-card-copy">{{item.subtitle}}</view>
+          </view>
+        </block>
+      </view>
+    </block>
+    <block wx:else>
+      <empty-state title="还没有收藏" copy="先把常看的考次加入收藏，下次就不用再翻目录找。"></empty-state>
+    </block>
+  </view>
+
+  <view class="me-section">
+    <view class="section-title">最近查看</view>
+    <block wx:if="{{recent.length}}">
+      <view class="me-list">
+        <block wx:for="{{recent}}" wx:key="id">
+          <view class="me-card card" data-id="{{item.id}}" bindtap="handleCaseTap">
+            <view class="meta-row">
+              <text class="meta-pill">{{item.typeLabel}}</text>
+              <text class="meta-pill">{{item.region}}</text>
+            </view>
+            <view class="me-card-title display-title">{{item.title}}</view>
+            <view class="me-card-copy">{{item.heroLabel}}：{{item.heroValue}}</view>
+          </view>
+        </block>
+      </view>
+    </block>
+    <block wx:else>
+      <empty-state title="还没有最近查看" copy="打开一个考次详情页，它就会自动记在这里。"></empty-state>
+    </block>
+  </view>
+
+  <mini-tabbar current="me"></mini-tabbar>
+</view>

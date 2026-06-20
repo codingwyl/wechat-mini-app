@@ -1,0 +1,7 @@
+<view class="tabbar-shell">
+  <block wx:for="{{items}}" wx:key="key">
+    <view class="tabbar-item {{current === item.key ? 'tabbar-item-active' : ''}}" data-url="{{item.url}}" bindtap="handleTap">
+      <view class="tabbar-label">{{item.label}}</view>
+    </view>
+  </block>
+</view>

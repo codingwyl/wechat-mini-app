@@ -1,0 +1,3 @@
+<view class="chip-shell {{active ? 'chip-active' : ''}}" bindtap="handleTap">
+  <text class="chip-label">{{label}}</text>
+</view>

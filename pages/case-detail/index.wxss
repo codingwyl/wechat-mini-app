@@ -1,0 +1,84 @@
+.detail-hero {
+  padding: 30rpx 28rpx;
+}
+
+.detail-title {
+  margin-top: 16rpx;
+  font-size: 48rpx;
+  line-height: 1.1;
+}
+
+.detail-copy {
+  margin-top: 14rpx;
+  font-size: 25rpx;
+  line-height: 1.72;
+  color: #61554b;
+}
+
+.detail-meta {
+  margin-top: 18rpx;
+}
+
+.detail-actions {
+  margin-top: 24rpx;
+  display: flex;
+  gap: 14rpx;
+}
+
+.detail-button {
+  flex: 1;
+  padding: 18rpx 12rpx;
+  border-radius: 999rpx;
+  text-align: center;
+  font-size: 24rpx;
+}
+
+.detail-button-primary {
+  background: linear-gradient(90deg, #8f2f24 0%, #c96d57 100%);
+  color: #fff8f1;
+}
+
+.detail-button-ghost {
+  border: 1rpx solid rgba(33, 26, 22, 0.12);
+  background: rgba(255, 255, 255, 0.7);
+  color: #53463d;
+}
+
+.signal-card {
+  margin-top: 22rpx;
+  padding: 24rpx 26rpx;
+}
+
+.signal-kicker {
+  font-size: 22rpx;
+  letter-spacing: 4rpx;
+  color: #8f2f24;
+}
+
+.signal-main {
+  margin-top: 10rpx;
+  font-size: 40rpx;
+}
+
+.signal-copy {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #74655a;
+}
+
+.role-strip {
+  margin-top: 22rpx;
+}
+
+.current-head {
+  margin-top: 20rpx;
+  padding: 24rpx;
+}
+
+.section-stack {
+  margin-top: 18rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}

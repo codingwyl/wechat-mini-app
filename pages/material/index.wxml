@@ -1,0 +1,31 @@
+<block wx:if="{{examCase}}">
+  <view class="page-shell material-page">
+    <view class="material-hero card">
+      <view class="eyebrow">MATERIALS</view>
+      <view class="material-title display-title">{{examCase.title}}</view>
+      <view class="material-copy">资料页只承接最适合手机端继续使用的部分，不把整套原始文件树直接端上来。</view>
+    </view>
+
+    <view class="material-switch">
+      <role-switch tabs="{{roleTabs}}" current="{{currentRole}}" bind:change="handleRoleChange"></role-switch>
+    </view>
+
+    <block wx:if="{{materialGroups.length}}">
+      <view class="group-stack">
+        <block wx:for="{{materialGroups}}" wx:key="key">
+          <view class="group-card card">
+            <view class="group-title display-title">{{item.title}}</view>
+            <view class="group-list">
+              <block wx:for="{{item.items}}" wx:key="filename">
+                <material-card title="{{item.title}}" description="{{item.description}}" filename="{{item.filename}}" tags="{{item.tags}}"></material-card>
+              </block>
+            </view>
+          </view>
+        </block>
+      </view>
+    </block>
+    <block wx:else>
+      <empty-state title="这一层暂时没有资料" copy="先切换到别的视图，或回到考次详情页从速览开始看。"></empty-state>
+    </block>
+  </view>
+</block>

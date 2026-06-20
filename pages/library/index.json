@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "资料库",
+  "usingComponents": {
+    "filter-chip": "/components/filter-chip/index",
+    "empty-state": "/components/empty-state/index",
+    "mini-tabbar": "/components/mini-tabbar/index"
+  }
+}

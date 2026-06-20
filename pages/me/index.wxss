@@ -1,0 +1,44 @@
+.me-hero {
+  padding: 28rpx;
+}
+
+.me-title {
+  margin-top: 16rpx;
+  font-size: 48rpx;
+  line-height: 1.1;
+}
+
+.me-copy {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.72;
+  color: #66584e;
+}
+
+.me-section {
+  margin-top: 30rpx;
+}
+
+.me-list {
+  margin-top: 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.me-card {
+  padding: 22rpx;
+}
+
+.me-card-title {
+  margin-top: 12rpx;
+  font-size: 34rpx;
+  line-height: 1.25;
+}
+
+.me-card-copy {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #65574c;
+}

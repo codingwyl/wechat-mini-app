@@ -1,0 +1,27 @@
+.switch-shell {
+  display: flex;
+  padding: 10rpx;
+  border-radius: 999rpx;
+  background: rgba(33, 26, 22, 0.06);
+}
+
+.switch-item {
+  flex: 1;
+  padding: 18rpx 16rpx;
+  border-radius: 999rpx;
+  text-align: center;
+}
+
+.switch-active {
+  background: linear-gradient(90deg, #8f2f24 0%, #c96d57 100%);
+  box-shadow: 0 16rpx 40rpx rgba(143, 47, 36, 0.18);
+}
+
+.switch-label {
+  font-size: 24rpx;
+  color: #54493f;
+}
+
+.switch-active .switch-label {
+  color: #fff8f2;
+}

@@ -1,0 +1,61 @@
+<view class="page-shell with-tabbar library-page">
+  <view class="library-hero card">
+    <view class="eyebrow">LIBRARY</view>
+    <view class="library-title display-title">按考次找资料，不按文件名迷路。</view>
+    <view class="library-copy">首版只承接精选考次，先把家长版、学生版和资料页做稳。</view>
+    <view class="library-link" bindtap="handleOpenMe">查看我的收藏</view>
+  </view>
+
+  <view class="filter-group">
+    <view class="filter-label">资料类型</view>
+    <view class="chip-row">
+      <block wx:for="{{typeOptions}}" wx:key="*this">
+        <filter-chip label="{{item === 'all' ? '全部' : item === 'exam-analysis' ? '试卷分析' : '考情分析'}}" value="{{item}}" active="{{filters.type === item}}" bind:tapchip="handleTypeChange"></filter-chip>
+      </block>
+    </view>
+  </view>
+
+  <view class="filter-group">
+    <view class="filter-label">年级</view>
+    <view class="chip-row">
+      <block wx:for="{{gradeOptions}}" wx:key="*this">
+        <filter-chip label="{{item === 'all' ? '全部年级' : item}}" value="{{item}}" active="{{filters.grade === item}}" bind:tapchip="handleGradeChange"></filter-chip>
+      </block>
+    </view>
+  </view>
+
+  <view class="filter-group">
+    <view class="filter-label">地区</view>
+    <view class="chip-row">
+      <block wx:for="{{regionOptions}}" wx:key="*this">
+        <filter-chip label="{{item === 'all' ? '全部地区' : item}}" value="{{item}}" active="{{filters.region === item}}" bind:tapchip="handleRegionChange"></filter-chip>
+      </block>
+    </view>
+  </view>
+
+  <block wx:if="{{cases.length}}">
+    <view class="case-list">
+      <block wx:for="{{cases}}" wx:key="id">
+        <view class="case-card card" data-id="{{item.id}}" bindtap="handleCaseTap">
+          <view class="meta-row">
+            <text class="meta-pill">{{item.typeLabel}}</text>
+            <text class="meta-pill">{{item.grade}}</text>
+            <text class="meta-pill">{{item.region}}</text>
+          </view>
+          <view class="case-title display-title">{{item.title}}</view>
+          <view class="case-copy">{{item.subtitle}}</view>
+          <view class="case-signal">
+            <text class="signal-label">{{item.heroLabel}}</text>
+            <text class="signal-value">{{item.heroValue}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+
+  <block wx:else>
+    <empty-state title="还没有匹配结果" copy="先放宽一个筛选条件，或者回到全部考次看看。"></empty-state>
+  </block>
+
+  <mini-tabbar current="library"></mini-tabbar>
+</view>

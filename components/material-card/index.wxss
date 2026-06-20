@@ -1,0 +1,26 @@
+.material-card {
+  padding: 24rpx;
+}
+
+.material-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #231913;
+}
+
+.material-desc {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #60544b;
+}
+
+.material-tags {
+  margin-top: 16rpx;
+}
+
+.material-file {
+  margin-top: 18rpx;
+  font-size: 22rpx;
+  color: #8f2f24;
+}

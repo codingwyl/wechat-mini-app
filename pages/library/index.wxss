@@ -1,0 +1,83 @@
+.library-hero {
+  padding: 30rpx 28rpx;
+}
+
+.library-title {
+  margin-top: 18rpx;
+  font-size: 52rpx;
+  line-height: 1.08;
+}
+
+.library-copy {
+  margin-top: 16rpx;
+  font-size: 25rpx;
+  line-height: 1.72;
+  color: #61554c;
+}
+
+.library-link {
+  margin-top: 20rpx;
+  display: inline-flex;
+  padding: 14rpx 20rpx;
+  border-radius: 999rpx;
+  background: rgba(40, 89, 90, 0.1);
+  color: #28595a;
+  font-size: 23rpx;
+}
+
+.filter-group {
+  margin-top: 28rpx;
+}
+
+.filter-label {
+  margin-bottom: 14rpx;
+  font-size: 24rpx;
+  letter-spacing: 3rpx;
+  color: #7c6c62;
+}
+
+.case-list {
+  margin-top: 26rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.case-card {
+  padding: 24rpx;
+}
+
+.case-title {
+  margin-top: 14rpx;
+  font-size: 36rpx;
+  line-height: 1.24;
+}
+
+.case-copy {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #66584e;
+}
+
+.case-signal {
+  margin-top: 18rpx;
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx dashed rgba(33, 26, 22, 0.12);
+}
+
+.signal-label,
+.signal-value {
+  font-size: 23rpx;
+}
+
+.signal-label {
+  color: #7f6a58;
+}
+
+.signal-value {
+  color: #8f2f24;
+}
