@@ -1,0 +1,70 @@
+<view class="mn-row">
+  <block wx:for="{{nodes}}" wx:key="index">
+    <text wx:if="{{item.k === 'var'}}" class="mn-var">{{item.v}}</text>
+    <text wx:elif="{{item.k === 'num'}}" class="mn-num">{{item.v}}</text>
+    <text wx:elif="{{item.k === 'func'}}" class="mn-func">{{item.v}}</text>
+    <text wx:elif="{{item.k === 'bigop'}}" class="mn-bigop">{{item.v}}</text>
+    <text wx:elif="{{item.k === 'op'}}" class="mn-op {{item.sp ? 'mn-op-sp' : ''}}">{{item.v}}</text>
+    <text wx:elif="{{item.k === 'prime'}}" class="mn-prime">{{item.v}}</text>
+    <text wx:elif="{{item.k === 'space'}}" class="mn-space"> </text>
+    <text wx:elif="{{item.k === 'txt'}}" class="mn-txt">{{item.v}}</text>
+
+    <!-- 嵌套行组 -->
+    <view wx:elif="{{item.k === 'row'}}" class="mn-inline">
+      <math-node nodes="{{item.c}}"></math-node>
+    </view>
+
+    <!-- 自适应大小括号 \left( ... \right) -->
+    <view wx:elif="{{item.k === 'fence'}}" class="mn-fence {{item.tall ? 'mn-fence-tall-wrap' : ''}}">
+      <text wx:if="{{item.open}}" class="mn-fence-delim {{item.tall ? 'mn-fence-tall' : ''}}">{{item.open}}</text>
+      <view class="mn-inline"><math-node nodes="{{item.c}}"></math-node></view>
+      <text wx:if="{{item.close}}" class="mn-fence-delim {{item.tall ? 'mn-fence-tall' : ''}}">{{item.close}}</text>
+    </view>
+
+    <!-- 竖排真分数：严格按数学中轴垂直居中对齐 -->
+    <view wx:elif="{{item.k === 'frac'}}" class="mn-frac">
+      <view class="mn-frac-num">
+        <math-node nodes="{{item.num}}"></math-node>
+      </view>
+      <view class="mn-frac-bar"></view>
+      <view class="mn-frac-den">
+        <math-node nodes="{{item.den}}"></math-node>
+      </view>
+    </view>
+
+    <!-- 焊接无缝真根号（SVG mask 根号钩顶角精确焊死在 y=0 横梁上） -->
+    <view wx:elif="{{item.k === 'sqrt'}}" class="mn-sqrt {{item.idx ? 'mn-sqrt-has-idx' : ''}}">
+      <view wx:if="{{item.idx}}" class="mn-sqrt-idx">
+        <math-node nodes="{{item.idx}}"></math-node>
+      </view>
+      <view class="mn-sqrt-hook"></view>
+      <view class="mn-sqrt-body">
+        <math-node nodes="{{item.body}}"></math-node>
+      </view>
+    </view>
+
+    <!-- 顶标（\bar / \hat / \vec）：仅主字母参与基线流，顶标绝对定位绝不压沉基线 -->
+    <view wx:elif="{{item.k === 'accent'}}" class="mn-accent mn-acc-{{item.acc}}">
+      <text wx:if="{{item.acc === 'hat'}}" class="mn-acc-mark mn-acc-hat-mark">ˆ</text>
+      <text wx:elif="{{item.acc === 'vec'}}" class="mn-acc-mark mn-acc-vec-mark">→</text>
+      <view class="mn-acc-body {{item.acc === 'bar' ? 'mn-acc-bar-body' : ''}}">
+        <math-node nodes="{{item.body}}"></math-node>
+      </view>
+    </view>
+
+    <!-- 上下标（单独上标 / 单独下标 / 同时上下标整齐堆叠） -->
+    <view wx:elif="{{item.k === 'script'}}" class="mn-script">
+      <view class="mn-inline"><math-node nodes="{{item.base}}"></math-node></view>
+      <view wx:if="{{item.sup && item.sub}}" class="mn-supsub">
+        <view class="mn-ss-sup"><math-node nodes="{{item.sup}}"></math-node></view>
+        <view class="mn-ss-sub"><math-node nodes="{{item.sub}}"></math-node></view>
+      </view>
+      <view wx:elif="{{item.sup}}" class="mn-sup">
+        <math-node nodes="{{item.sup}}"></math-node>
+      </view>
+      <view wx:elif="{{item.sub}}" class="mn-sub">
+        <math-node nodes="{{item.sub}}"></math-node>
+      </view>
+    </view>
+  </block>
+</view>

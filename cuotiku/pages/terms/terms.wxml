@@ -1,1 +1,9 @@
-<view class="card safe"><view class="title">用户协议</view><view>本小程序提供初中数学错题速查与学习方法内容，仅供学习参考，不承诺提分效果。内容版权归学数学不所有，未经许可不得商用转载。使用中请结合学校教学进度，题目以教材和老师讲解为准。</view><view class="muted">更新日期：2026年12月31日</view></view>
+<view class="page-root fs-{{fontLevel}}">
+  <view class="card doc-card">
+    <view class="doc-title">用户协议</view>
+    <view class="doc-p">本小程序「学数学不错题速查」提供初一至高三数学高频错题断点速查、三层解题框架指导、考前合卡自查与家长伴学提问引导内容，仅供日常学习参考，不承诺具体提分效果。</view>
+    <view class="doc-p">小程序内错题母卡文案与三层结构内容版权归「学数学不」所有，仅供个人学习与家庭辅导使用，未经许可不得用于商业转载或二次售卖。</view>
+    <view class="doc-p">使用中请结合所在学校教材版本与任课老师的教学进度，具体题目规范与评分标准以教材及考试要求为准。</view>
+    <view class="doc-meta">更新日期：2026年12月31日</view>
+  </view>
+</view>

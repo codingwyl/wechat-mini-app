@@ -1,1 +1,5 @@
-Page({onShareAppMessage(){return{title:"学数学不错题速查库",path:"/pages/index/index"}}})
+const store = require("../../utils/store.js");
+Page({
+  data: { fontLevel: 1 },
+  onShow() { this.setData({ fontLevel: store.fontLevel() }); }
+});

@@ -1,21 +1,253 @@
-<view wx:if="{{c}}">
-<view class="card"><text class="tag">{{c.grade}}</text><text class="tag gold">{{c.mechanism}}</text><text class="muted">{{c.chapter}}</text>
-<view class="title">{{c.title}}</view><view class="signal">识别信号：{{c.signal}}</view></view>
-<view class="card"><view class="layer">第一层 · 看清</view>
-<view><text class="k">显性条件</text>{{c.see.explicit}}</view>
-<view><text class="k">隐含潜台词</text>{{c.see.implicit}}</view>
-<view><text class="k">目标拆解</text>{{c.see.goal}}</view></view>
-<view class="card"><view class="layer">第二层 · 选路</view>
-<view><text class="k">选路依据</text>{{c.route.basis}}</view>
-<view><text class="k">误路排除</text>{{c.route.wrong}}</view>
-<view><text class="k">第一次断点</text>{{c.route.breakpoint}}</view></view>
-<view class="card"><view class="layer">第三层 · 质检</view>
-<view class="k2">步骤骨架</view><view wx:for="{{c.check.steps}}" wx:key="*this">{{index+1}}. {{item}}</view>
-<view><text class="k">验证动作</text>{{c.check.verify}}</view>
-<view class="k2">检查清单（点一下打钩）</view>
-<view wx:for="{{c.check.checklist}}" wx:key="*this" class="chk" data-i="{{index}}" bindtap="toggleCheck"><text class="box">{{checks[index]?'✓':'○'}}</text>{{item}}</view>
-<view><text class="k">迁移边界</text>{{c.check.boundary}}</view></view>
-<view class="card action"><view class="layer">今晚小动作</view><view>{{c.action}}</view></view>
-<view class="ops"><button class="btn {{fav?'ghost':''}}" bindtap="toggleFav">{{fav?'已收藏 ★':'收藏这张卡'}}</button>
-<button class="btn ghost" open-type="share">分享给家长</button></view>
+<view class="page-root detail-root fs-{{fontLevel}}" wx:if="{{c}}">
+  <!-- 卡头诊断区 -->
+  <view class="card head-card {{mechCls}}">
+    <view class="mech-bar mech-bar-fill"></view>
+
+    <view class="head-meta">
+      <view class="head-badges">
+        <text class="badge badge-grade">{{c.grade}}</text>
+        <text class="badge badge-mech">{{mechLabel}}</text>
+        <text class="badge badge-chapter">{{c.chapter}}</text>
+      </view>
+      <view class="head-right">
+        <text wx:if="{{weak}}" class="head-flag flag-weak">待巩固</text>
+        <text wx:elif="{{mistakeStatus}}" class="head-flag {{mistake.mastered ? 'flag-done' : 'flag-track'}}">{{mistakeStatus}}</text>
+        <text class="head-no mono-num">#{{cardNo}}</text>
+      </view>
+    </view>
+
+    <view class="head-title">{{c.title}}</view>
+
+    <view class="signal-box">
+      <view class="signal-k">看到这类题面</view>
+      <view class="signal-v">
+        <math-text text="{{c.signal}}"></math-text>
+      </view>
+    </view>
+
+    <!-- 一键加入错题本 + 固定场景标签 + 3次过关进度 -->
+    <view class="mistake-panel">
+      <view class="mp-top">
+        <view class="mp-toggle {{mistake ? 'mp-toggle-on' : ''}}" bindtap="toggleMistake" hover-class="btn-hover">
+          <text>{{mistake ? '✓ 已在错题本' : '＋ 加入错题本'}}</text>
+        </view>
+        <view wx:if="{{mistake}}" class="mp-strikes">
+          <view class="strike-dots">
+            <view class="s-dot {{mistake.strikes >= 1 ? 's-dot-on' : ''}}"></view>
+            <view class="s-dot {{mistake.strikes >= 2 ? 's-dot-on' : ''}}"></view>
+            <view class="s-dot {{mistake.strikes >= 3 ? 's-dot-on' : ''}}"></view>
+          </view>
+          <text class="s-label">{{mistakeStatus}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{mistake}}" class="mp-tags-row">
+        <text class="mp-tag-lab">哪里错的</text>
+        <view class="mp-tags">
+          <view
+            wx:for="{{mistakeTags}}"
+            wx:key="*this"
+            class="mp-tag {{mistake.tag === item ? 'mp-tag-on' : ''}}"
+            data-tag="{{item}}"
+            bindtap="pickMistakeTag"
+          >{{item}}</view>
+        </view>
+        <text wx:if="{{mistake.mastered}}" class="mp-reopen" bindtap="reopenMistake">重练</text>
+      </view>
+      <view wx:if="{{mistake && !mistake.mastered}}" class="mp-hint">
+        去「考前自测」合上答案连续 3 次说出第一步，自动标记为已掌握。
+      </view>
+    </view>
+  </view>
+
+  <!-- 三步解题交互导航带（轻点平滑滚动直达对应层） -->
+  <view class="ribbon">
+    <view class="rib-item rib-see" data-target="layer-1" bindtap="scrollToLayer" hover-class="btn-hover">01 先看清</view>
+    <view class="rib-line"></view>
+    <view class="rib-item rib-route" data-target="layer-2" bindtap="scrollToLayer" hover-class="btn-hover">02 再选路</view>
+    <view class="rib-line"></view>
+    <view class="rib-item rib-check" data-target="layer-3" bindtap="scrollToLayer" hover-class="btn-hover">03 要走稳</view>
+  </view>
+
+  <!-- 贯通三步时间轴主体 -->
+  <view class="timeline-wrap">
+    <view class="timeline-spine"></view>
+
+    <!-- 第一步 · 先看清 -->
+    <view id="layer-1" class="card layer-card layer-see">
+    <view class="layer-head">
+      <view class="layer-num num-see">01</view>
+      <view class="layer-head-txt">
+        <view class="layer-name name-see">先看清</view>
+        <view class="layer-sub">读懂明面条件和藏着的潜台词</view>
+      </view>
+    </view>
+
+    <view class="kv-item">
+      <view class="kv-label kv-see">明面条件</view>
+      <view class="kv-val"><math-text text="{{c.see.explicit}}"></math-text></view>
+    </view>
+    <view class="kv-item">
+      <view class="kv-label kv-see">藏着的潜台词</view>
+      <view class="kv-val"><math-text text="{{c.see.implicit}}"></math-text></view>
+    </view>
+    <view class="kv-item kv-last">
+      <view class="kv-label kv-see">最后要求什么</view>
+      <view class="kv-val"><math-text text="{{c.see.goal}}"></math-text></view>
+    </view>
+  </view>
+
+  <!-- 第二步 · 再选路 -->
+  <view id="layer-2" class="card layer-card layer-route">
+    <view class="layer-head">
+      <view class="layer-num num-route">02</view>
+      <view class="layer-head-txt">
+        <view class="layer-name name-route">再选路</view>
+        <view class="layer-sub">怎么想到第一步，避开常见弯路</view>
+      </view>
+    </view>
+
+    <view class="kv-item">
+      <view class="kv-label kv-route">为什么走这条路</view>
+      <view class="kv-val"><math-text text="{{c.route.basis}}"></math-text></view>
+    </view>
+
+    <view class="wrong-box">
+      <view class="wrong-k">✗ 别踩这条弯路</view>
+      <view class="wrong-v"><math-text text="{{c.route.wrong}}"></math-text></view>
+    </view>
+
+    <view class="bp-callout">
+      <view class="bp-k">⚡ 最容易卡住的地方</view>
+      <view class="bp-v"><math-text text="{{c.route.breakpoint}}"></math-text></view>
+    </view>
+  </view>
+
+  <!-- 第三步 · 要走稳 -->
+  <view id="layer-3" class="card layer-card layer-check">
+    <view class="layer-head">
+      <view class="layer-num num-check">03</view>
+      <view class="layer-head-txt">
+        <view class="layer-name name-check">要走稳</view>
+        <view class="layer-sub">按步做完、代回检查、防踩边界</view>
+      </view>
+    </view>
+
+    <view class="sub-block-title">关键步骤</view>
+    <view class="step-list">
+      <view wx:for="{{c.check.steps}}" wx:key="*this" class="step-row">
+        <view class="step-idx">{{index + 1}}</view>
+        <view class="step-txt"><math-text text="{{item}}"></math-text></view>
+      </view>
+    </view>
+
+    <view class="verify-box">
+      <view class="kv-label kv-check">做完怎么验</view>
+      <view class="kv-val"><math-text text="{{c.check.verify}}"></math-text></view>
+    </view>
+
+    <!-- 交卷检查清单 -->
+    <view class="chk-header">
+      <view class="sub-block-title chk-title-inline">交卷前逐项打钩</view>
+      <view class="chk-meta">
+        <text wx:if="{{allChecked}}" class="pass-stamp">质检通过 ✓</text>
+        <text wx:else class="chk-ratio mono-num">{{checkedCount}}/{{checkTotal}}</text>
+        <text wx:if="{{checkedCount > 0}}" class="chk-reset" bindtap="resetCheckList">重勾</text>
+      </view>
+    </view>
+    <view class="chk-bar-bg">
+      <view class="chk-bar-fill" style="width: {{checkPct}}%;"></view>
+    </view>
+
+    <view class="chk-list">
+      <view
+        wx:for="{{c.check.checklist}}"
+        wx:key="*this"
+        class="chk-row {{checks[index] ? 'chk-row-on' : ''}}"
+        data-i="{{index}}"
+        bindtap="toggleCheck"
+      >
+        <view class="chk-box {{checks[index] ? 'chk-box-on' : ''}}">{{checks[index] ? '✓' : ''}}</view>
+        <view class="chk-txt"><math-text text="{{item}}"></math-text></view>
+      </view>
+    </view>
+
+    <view class="boundary-box">
+      <view class="boundary-k">⚠ 什么时候不能直接套</view>
+      <view class="boundary-v"><math-text text="{{c.check.boundary}}"></math-text></view>
+    </view>
+  </view>
+  </view>
+
+  <!-- 角色优先行动区 -->
+  <block wx:if="{{identity === 'parent'}}">
+    <view class="card prompt-card">
+      <view class="act-head">
+        <view class="act-k">家长可以直接这样问（不代做）</view>
+        <view class="copy-btn" bindtap="copyQuestion" hover-class="btn-hover">复制</view>
+      </view>
+      <view class="quote-txt">“<math-text text="{{c.question}}"></math-text>”</view>
+    </view>
+
+    <view class="card action-card">
+      <view class="act-head">
+        <view class="act-k act-k-gold">今晚 3 分钟小练习</view>
+        <view class="copy-btn" bindtap="copyAction" hover-class="btn-hover">复制</view>
+      </view>
+      <view class="act-txt"><math-text text="{{c.action}}"></math-text></view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="card action-card">
+      <view class="act-head">
+        <view class="act-k act-k-gold">今晚 3 分钟小练习</view>
+        <view class="copy-btn" bindtap="copyAction" hover-class="btn-hover">复制</view>
+      </view>
+      <view class="act-txt"><math-text text="{{c.action}}"></math-text></view>
+    </view>
+
+    <view class="card prompt-card">
+      <view class="act-head">
+        <view class="act-k">陪学 / 自问引导句</view>
+        <view class="copy-btn" bindtap="copyQuestion" hover-class="btn-hover">复制</view>
+      </view>
+      <view class="quote-txt">“<math-text text="{{c.question}}"></math-text>”</view>
+    </view>
+  </block>
+
+  <!-- 同年级关联推荐 -->
+  <view wx:if="{{related.length}}" class="related-section">
+    <view class="related-head">同年级顺手一起看</view>
+    <view
+      wx:for="{{related}}"
+      wx:key="id"
+      class="card rel-card {{item.mechCls}} card-press"
+      hover-class="card-press-hover"
+      data-id="{{item.id}}"
+      bindtap="openRelated"
+    >
+      <view class="mech-bar mech-bar-fill"></view>
+      <view class="rel-top">
+        <text class="badge badge-mech">{{item.mechLabel}}</text>
+        <text class="txt-xs">{{item.chapter}}</text>
+      </view>
+      <view class="rel-title">{{item.title}}</view>
+      <view class="txt-xs rel-sig"><math-text text="{{item.signal}}"></math-text></view>
+    </view>
+  </view>
+
+  <!-- 底部吸底操作栏 -->
+  <view class="detail-bar">
+    <view class="bar-icon-btn {{fav ? 'bar-icon-on' : ''}}" bindtap="toggleFav" hover-class="btn-hover">
+      <text class="bar-ic">{{fav ? '★' : '☆'}}</text>
+      <text class="bar-lbl">{{fav ? '已收藏' : '收藏'}}</text>
+    </view>
+    <view class="bar-mid-btn" bindtap="practiceThisCard" hover-class="btn-hover">
+      遮答案自测这张
+    </view>
+    <button class="btn-reset bar-share-btn" open-type="share" hover-class="btn-hover">
+      转发给家人
+    </button>
+  </view>
 </view>

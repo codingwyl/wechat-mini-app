@@ -1,4 +1,188 @@
-<view class="card tip"><view class="title">家长提问模式</view><view>不用会做题。孩子卡住时，照着问题问一句，引导他自己找断点，不代做。</view></view>
-<view wx:for="{{list}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="open">
-<text class="tag">{{item.grade}}</text><text class="muted">{{item.title}}</text>
-<view class="q">“{{item.question}}”</view></view>
+<view class="page-root fs-{{fontLevel}}">
+  <!-- 顶部提词台头 -->
+  <view class="grid-hero p-hero">
+    <view class="p-hero-top">
+      <view>
+        <view class="p-title">家长伴学提词卡</view>
+        <view class="p-sub">不用自己会做题，照着问一句，不代做不吵架</view>
+      </view>
+      <view class="mode-seg">
+        <view class="m-seg-item {{viewMode === 'card' ? 'm-seg-on' : ''}}" data-mode="card" bindtap="switchMode">提词卡</view>
+        <view class="m-seg-item {{viewMode === 'list' ? 'm-seg-on' : ''}}" data-mode="list" bindtap="switchMode">清单</view>
+      </view>
+    </view>
+
+    <view class="p-search">
+      <text class="p-search-ic">⌕</text>
+      <input
+        class="p-search-input"
+        placeholder="搜章节或题型，如：全等、导数、分式"
+        placeholder-class="p-search-ph"
+        value="{{q}}"
+        bindinput="onInput"
+        confirm-type="search"
+      />
+      <view wx:if="{{q}}" class="p-search-clear" bindtap="clearQuery">×</view>
+    </view>
+  </view>
+
+  <!-- 通用三步兜底问法抽屉 -->
+  <view class="card sop-card">
+    <view class="sop-head" bindtap="toggleSop">
+      <view>
+        <view class="sop-kicker">万能兜底 · 没搜到对应题也能问</view>
+        <view class="sop-title">三步通用问法 & 草稿纸 4 项习惯</view>
+      </view>
+      <text class="sop-arrow">{{showSop ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+
+    <view wx:if="{{showSop}}" class="sop-body">
+      <view class="sop-item sop-see">
+        <view class="sop-layer">01 先看清（找藏着的条件）</view>
+        <view class="sop-q">“这道题明面上给了什么条件？结合课本定义，还能顺带推出哪些隐含信息？”</view>
+      </view>
+      <view class="sop-item sop-route">
+        <view class="sop-layer">02 再选路（从结论往回倒推）</view>
+        <view class="sop-q">“先看最后求什么——倒数第二步缺什么中间量？卡住了是不知道缺什么，还是不知道怎么把条件转化过去？”</view>
+      </view>
+      <view class="sop-item sop-check">
+        <view class="sop-layer">03 要走稳（验算防丢分）</view>
+        <view class="sop-q">“每一步变形是在帮哪个小目标服务？算出来的答案代回原题验证过了吗？”</view>
+      </view>
+      <view class="sop-draft">
+        <view class="sop-draft-t">草稿纸 4 项习惯（帮大脑减负，少算错）</view>
+        <view class="sop-draft-grid">
+          <text class="draft-pill">□ 对折分栏</text>
+          <text class="draft-pill">□ 写清题号</text>
+          <text class="draft-pill">□ 竖排不挤</text>
+          <text class="draft-pill">□ 查完再扔</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 年级与章节筛选 -->
+  <view class="p-filters">
+    <scroll-view scroll-x class="p-scroll">
+      <view class="p-track">
+        <view
+          wx:for="{{grades}}"
+          wx:key="*this"
+          class="p-chip {{grade === item ? 'p-chip-on' : ''}}"
+          data-v="{{item}}"
+          bindtap="pickGrade"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+
+    <scroll-view wx:if="{{chapters.length > 2}}" scroll-x class="p-scroll p-scroll-sub">
+      <view class="p-track">
+        <view
+          wx:for="{{chapters}}"
+          wx:key="*this"
+          class="p-chip-sm {{chapter === item ? 'p-chip-sm-on' : ''}}"
+          data-v="{{item}}"
+          bindtap="pickChapter"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!list.length}}" class="empty-box">
+    <view class="empty-icon">💬</view>
+    <view class="empty-title">没有找到匹配的提问卡</view>
+    <view class="empty-desc">可以清空关键词，或点开上方「三步通用问法」直接引导孩子。</view>
+    <view class="btn-outline empty-action" hover-class="btn-hover" bindtap="resetAll">查看全部提问</view>
+  </view>
+
+  <!-- 模式 A：实体叠纸大字提词卡（支持单手左右滑动切卡） -->
+  <view wx:elif="{{viewMode === 'card' && cur}}" class="deck-wrap">
+    <view class="deck-bar">
+      <text class="txt-xs mono-num">{{grade === '全部' ? '全年级' : grade}} · {{cardIdx + 1}} / {{list.length}}</text>
+      <text class="deck-rand" bindtap="randomCard">随机换一张 ↻</text>
+    </view>
+
+    <view class="tele-stack">
+      <view wx:if="{{list.length > 1}}" class="tele-under"></view>
+      <view
+        class="card tele-card {{cur.mechCls}}"
+        style="{{teleStyle}}"
+        bindtouchstart="onTeleTouchStart"
+        bindtouchmove="onTeleTouchMove"
+        bindtouchend="onTeleTouchEnd"
+      >
+        <view class="mech-bar mech-bar-fill"></view>
+
+        <view class="tele-head">
+          <view class="tele-meta">
+            <text class="badge badge-grade">{{cur.grade}}</text>
+            <text class="badge badge-mech">{{cur.mechLabel}}</text>
+            <text class="txt-xs">{{cur.chapter}}</text>
+          </view>
+          <text class="tele-no mono-num">#{{curNo}}</text>
+        </view>
+
+      <view class="tele-topic">{{cur.title}}</view>
+      <view class="tele-signal">适用：<math-text text="{{cur.signal}}"></math-text></view>
+
+      <view class="tele-quote-box">
+        <view class="tele-quote-mark">“</view>
+        <view class="tele-quote-txt"><math-text text="{{cur.question}}"></math-text></view>
+      </view>
+
+      <!-- 家长核对参考 -->
+      <view class="hint-toggle" bindtap="toggleHintAnswer">
+        <text>{{showHintAnswer ? '收起参考要点 ▲' : '悄悄看一眼：孩子应该答出什么 ▼'}}</text>
+      </view>
+
+      <view wx:if="{{showHintAnswer}}" class="hint-box">
+        <view class="hint-row">
+          <view class="hint-k">为什么这样想</view>
+          <view class="hint-v"><math-text text="{{cur.route.basis}}"></math-text></view>
+        </view>
+        <view class="hint-row">
+          <view class="hint-k">第一步动作</view>
+          <view class="hint-v"><math-text text="{{cur.check.steps[0]}}"></math-text></view>
+        </view>
+        <view class="hint-row hint-last">
+          <view class="hint-k">今晚小练习</view>
+          <view class="hint-v"><math-text text="{{cur.action}}"></math-text></view>
+        </view>
+      </view>
+
+      <view class="tele-ops">
+        <view class="btn-outline tele-nav-btn" hover-class="btn-hover" bindtap="prevCard">上一张</view>
+        <view class="btn-gold tele-copy-btn" hover-class="btn-hover" bindtap="copyQuestion">复制这句</view>
+        <view class="btn-primary tele-nav-btn" hover-class="btn-hover" bindtap="nextCard">下一张</view>
+      </view>
+
+      <view class="tele-detail" bindtap="openDetail">查看完整三步解析卡 ›</view>
+      <view class="tele-swipe-tip">← 左右轻滑换下一句 →</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 模式 B：清单速览 -->
+  <view wx:else class="plist-wrap">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="card pl-card {{item.mechCls}} card-press"
+      hover-class="card-press-hover"
+      data-id="{{item.id}}"
+      bindtap="openDetail"
+    >
+      <view class="mech-bar mech-bar-fill"></view>
+      <view class="pl-head">
+        <view class="pl-badges">
+          <text class="badge badge-grade">{{item.grade}}</text>
+          <text class="pl-title-sm">{{item.title}}</text>
+        </view>
+        <view class="pl-copy" data-id="{{item.id}}" catchtap="copyQuestion">复制</view>
+      </view>
+      <view class="pl-q">“<math-text text="{{item.question}}"></math-text>”</view>
+      <view class="txt-xs pl-sig">适用：<math-text text="{{item.signal}}"></math-text></view>
+    </view>
+  </view>
+</view>

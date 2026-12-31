@@ -1,0 +1,212 @@
+<view class="page-root fs-{{fontLevel}}">
+  <!-- 顶部学习档案头（干净无工程腔） -->
+  <view class="grid-hero me-hero">
+    <view class="me-top">
+      <view>
+        <view class="me-kicker">学习档案</view>
+        <view class="me-name">{{userGrade === '全部' ? '全年级' : userGrade}} · {{identityLabel}}</view>
+      </view>
+      <view class="me-edit" bindtap="openSheet" hover-class="btn-hover">修改 ›</view>
+    </view>
+
+    <!-- 三联 KPI -->
+    <view class="kpi-row">
+      <view class="kpi-card" data-scope="weak" bindtap="drillScope">
+        <view class="kpi-num kpi-red">{{counts.weakCount}}</view>
+        <view class="kpi-lab">待巩固</view>
+      </view>
+      <view class="kpi-card" data-scope="mistakes" bindtap="drillScope">
+        <view class="kpi-num kpi-gold">{{counts.activeMistakes}}</view>
+        <view class="kpi-lab">错题本</view>
+      </view>
+      <view class="kpi-card">
+        <view class="kpi-num kpi-green">{{counts.masteredMistakes}}</view>
+        <view class="kpi-lab">已掌握</view>
+      </view>
+    </view>
+    <view class="me-today">今日已完成考前自测 {{todayChecked}} 题</view>
+  </view>
+
+  <!-- 薄弱原因可视化分析 -->
+  <view class="card profile-card">
+    <view class="prof-head">
+      <view>
+        <view class="prof-title">薄弱原因分析</view>
+        <view class="txt-xs">统计错题本与自测卡壳题（共 {{profile.total}} 题）</view>
+      </view>
+      <text wx:if="{{profile.topLabel}}" class="prof-top-badge">首要卡点：{{profile.topLabel}}</text>
+    </view>
+
+    <view class="bar-list">
+      <view
+        wx:for="{{profile.rows}}"
+        wx:key="mech"
+        class="bar-row {{item.cls}}"
+        data-mech="{{item.mech}}"
+        data-count="{{item.count}}"
+        bindtap="drillMech"
+      >
+        <view class="bar-label">
+          <text class="bar-name">{{item.label}}</text>
+          <text class="bar-num">{{item.count}} 题{{item.count > 0 ? ' · 去练 ›' : ''}}</text>
+        </view>
+        <view class="bar-track">
+          <view class="bar-fill mech-bar-fill" style="width: {{item.barPct}}%;"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="prof-tip">
+      <text class="prof-tip-k">下一步怎么补：</text>
+      <text>{{profile.topTip}}</text>
+    </view>
+  </view>
+
+  <!-- 个人记录四栏 -->
+  <view class="shelf-tabs">
+    <view class="st-tab {{activeTab === 'mistakes' ? 'st-tab-on' : ''}}" data-tab="mistakes" bindtap="pickTab">
+      错题本({{counts.totalMistakes}})
+    </view>
+    <view class="st-tab {{activeTab === 'weak' ? 'st-tab-on' : ''}}" data-tab="weak" bindtap="pickTab">
+      待巩固({{counts.weakCount}})
+    </view>
+    <view class="st-tab {{activeTab === 'favs' ? 'st-tab-on' : ''}}" data-tab="favs" bindtap="pickTab">
+      收藏({{counts.favCount}})
+    </view>
+    <view class="st-tab {{activeTab === 'recents' ? 'st-tab-on' : ''}}" data-tab="recents" bindtap="pickTab">
+      最近({{counts.recentCount}})
+    </view>
+  </view>
+
+  <view wx:if="{{activeTab === 'mistakes'}}" class="sub-bar">
+    <view class="sub-pills">
+      <view class="sub-pill {{mistakeFilter === 'active' ? 'sub-pill-on' : ''}}" data-f="active" bindtap="pickMistakeFilter">待巩固</view>
+      <view class="sub-pill {{mistakeFilter === 'mastered' ? 'sub-pill-on' : ''}}" data-f="mastered" bindtap="pickMistakeFilter">已掌握</view>
+      <view class="sub-pill {{mistakeFilter === 'all' ? 'sub-pill-on' : ''}}" data-f="all" bindtap="pickMistakeFilter">全部</view>
+    </view>
+    <view wx:if="{{counts.activeMistakes > 0}}" class="sub-cta" data-scope="mistakes" bindtap="drillScope">
+      去考前自测 ›
+    </view>
+  </view>
+
+  <view wx:elif="{{activeTab === 'weak' && counts.weakCount > 0}}" class="sub-bar">
+    <text class="txt-xs">自测没想出来的题会自动留在这里</text>
+    <view class="sub-cta" data-scope="weak" bindtap="drillScope">立刻重测 ›</view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view wx:if="{{!displayList.length}}" class="empty-box me-empty">
+    <view class="empty-title">
+      {{activeTab === 'mistakes' ? '错题本里还是空的' : activeTab === 'weak' ? '目前没有待巩固的题' : activeTab === 'favs' ? '还没有收藏' : '还没有浏览记录'}}
+    </view>
+    <view class="empty-desc">
+      {{activeTab === 'mistakes' ? '在「查错题」里打开对应题型，点「加入错题本」，就能开始 3 次自测巩固。' : '去「查错题」逛逛本年级高频易错题，或做一轮考前自测吧。'}}
+    </view>
+    <view class="btn-outline empty-action" hover-class="btn-hover" bindtap="goIndex">去查错题</view>
+  </view>
+
+  <view wx:else class="asset-list">
+    <view
+      wx:for="{{displayList}}"
+      wx:key="id"
+      class="card a-card {{item.mechCls}} card-press"
+      hover-class="card-press-hover"
+      data-id="{{item.id}}"
+      bindtap="openCard"
+    >
+      <view class="mech-bar mech-bar-fill"></view>
+      <view class="a-head">
+        <view class="a-badges">
+          <text class="badge badge-grade">{{item.grade}}</text>
+          <text class="badge badge-mech">{{item.mechLabel}}</text>
+          <text wx:if="{{item.mistakeTag}}" class="badge badge-chapter">{{item.mistakeTag}}</text>
+        </view>
+        <text wx:if="{{item.mistakeLabel}}" class="a-flag {{item.mastered ? 'a-flag-done' : 'a-flag-track'}}">{{item.mistakeLabel}}</text>
+        <text wx:elif="{{item.isWeak}}" class="a-flag a-flag-weak">待巩固</text>
+      </view>
+      <view class="a-title">{{item.title}}</view>
+      <view class="txt-xs a-bp">⚡ <math-text text="{{item.breakpoint}}"></math-text></view>
+    </view>
+  </view>
+
+  <!-- 护眼阅读设置 -->
+  <view class="card setting-card">
+    <view class="set-title">护眼字号</view>
+    <view class="font-seg">
+      <view class="font-opt {{fontLevel === 1 ? 'font-opt-on' : ''}}" data-lv="1" bindtap="pickFont">标准</view>
+      <view class="font-opt {{fontLevel === 2 ? 'font-opt-on' : ''}}" data-lv="2" bindtap="pickFont">护眼大字</view>
+      <view class="font-opt {{fontLevel === 3 ? 'font-opt-on' : ''}}" data-lv="3" bindtap="pickFont">特大字</view>
+    </view>
+    <view class="txt-xs set-note">深色模式已自动跟随手机外观，夜间伴学不刺眼。</view>
+  </view>
+
+  <!-- 指南与服务菜单 -->
+  <view class="card menu-card">
+    <view class="menu-row" bindtap="goGuide">
+      <text class="menu-t">使用指南 · 为什么有效</text>
+      <text class="menu-r">›</text>
+    </view>
+    <button class="btn-reset menu-row" open-type="share">
+      <text class="menu-t">转发给需要的家长与同学</text>
+      <text class="menu-r">›</text>
+    </button>
+    <button class="btn-reset menu-row" open-type="feedback">
+      <text class="menu-t">意见反馈 / 建议补充新题型</text>
+      <text class="menu-r">›</text>
+    </button>
+    <view class="menu-row" bindtap="goAbout">
+      <text class="menu-t">关于「学数学不」</text>
+      <text class="menu-r">›</text>
+    </view>
+    <view class="menu-row" bindtap="goPrivacy">
+      <text class="menu-t">隐私协议</text>
+      <text class="menu-r">›</text>
+    </view>
+    <view class="menu-row menu-last" bindtap="goTerms">
+      <text class="menu-t">用户协议</text>
+      <text class="menu-r">›</text>
+    </view>
+  </view>
+
+  <!-- 唯一公众号入口（克制合规） -->
+  <wechat-guide
+    title="关注公众号「学数学不」"
+    desc="免费阅读初高中数学思维方法长文、期中期末试卷分析与家庭复盘指南。"
+    showOfficial="{{true}}"
+  ></wechat-guide>
+
+  <!-- 身份与年级修改弹层 -->
+  <view wx:if="{{showSheet}}" class="sheet-mask" bindtap="closeSheet">
+    <view class="sheet-panel" catchtap="stopBubble">
+      <view class="sheet-handle"></view>
+      <view class="sheet-title">修改身份与默认年级</view>
+      <view class="sheet-sub">保存后，查错题、考前自测和家长提问会自动同步</view>
+
+      <view class="sh-lab">使用身份</view>
+      <view class="role-grid">
+        <view class="role-opt {{draftIdentity === 'parent' ? 'role-opt-on' : ''}}" data-v="parent" bindtap="pickDraftIdentity">
+          <view class="role-opt-name">家长伴学</view>
+          <view class="role-opt-desc">详情优先看提问句</view>
+        </view>
+        <view class="role-opt {{draftIdentity === 'student' ? 'role-opt-on' : ''}}" data-v="student" bindtap="pickDraftIdentity">
+          <view class="role-opt-name">学生自测</view>
+          <view class="role-opt-desc">详情优先看今晚练习</view>
+        </view>
+      </view>
+
+      <view class="sh-lab">当前年级</view>
+      <view class="grade-grid">
+        <view class="grade-opt {{draftGrade === '全部' ? 'grade-opt-on' : ''}}" data-v="全部" bindtap="pickDraftGrade">全部</view>
+        <view
+          wx:for="{{gradeChoices}}"
+          wx:key="*this"
+          class="grade-opt {{draftGrade === item ? 'grade-opt-on' : ''}}"
+          data-v="{{item}}"
+          bindtap="pickDraftGrade"
+        >{{item}}</view>
+      </view>
+
+      <view class="btn-primary sh-save" hover-class="btn-hover" bindtap="saveSheet">保存修改</view>
+    </view>
+  </view>
+</view>

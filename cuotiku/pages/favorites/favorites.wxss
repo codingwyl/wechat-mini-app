@@ -1,1 +1,4 @@
-.empty{text-align:center;color:#8a7f68;padding:100rpx 40rpx}
+.f-card { position: relative; padding: 22rpx 24rpx 22rpx 32rpx; }
+.f-meta { display: flex; align-items: center; flex-wrap: wrap; }
+.f-title { margin-top: 10rpx; font-size: var(--fs-md); font-weight: 800; color: var(--ink); }
+.f-sig { margin-top: 6rpx; }

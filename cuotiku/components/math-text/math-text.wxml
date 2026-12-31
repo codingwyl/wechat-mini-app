@@ -1,0 +1,8 @@
+<view class="mt-flow">
+  <block wx:for="{{segments}}" wx:key="index">
+    <text wx:if="{{item.type === 'text'}}" class="mt-txt">{{item.value}}</text>
+    <view wx:else class="mt-formula">
+      <math-node nodes="{{item.nodes}}"></math-node>
+    </view>
+  </block>
+</view>

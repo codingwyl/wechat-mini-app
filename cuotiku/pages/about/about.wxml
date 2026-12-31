@@ -1,8 +1,34 @@
-<view class="card"><view class="title">学数学不</view>
-<view>陪家长和学生把数学学明白：题型方法、学习方法、做题习惯，一次讲清一个卡点。</view>
-<view class="k2">三层解题框架</view><view>看清条件 → 选对路 → 质检打钩。粗心只是现象，先找第一次断点。</view>
-<view class="k2">更多内容</view><view>微信公众号搜索「学数学不」，有每日贴图、播客和文章。</view>
-<button class="btn" open-type="share">分享给需要的家长</button>
-<button class="btn ghost" open-type="feedback">意见反馈</button>
-<view class="k2" bindtap="goPrivacy">隐私协议 ›</view><view class="k2" bindtap="goTerms">用户协议 ›</view>
-<view class="muted">版本 1.1.0 · 数据 2026.12.31</view></view>
+<view class="page-root fs-{{fontLevel}}">
+  <view class="grid-hero ab-hero">
+    <view class="ab-brand">学数学不</view>
+    <view class="ab-title">陪家长和孩子把数学学明白</view>
+    <view class="ab-sub">会做题不等于会解题。一次讲清一个真实卡点，不靠死记口诀。</view>
+  </view>
+
+  <view class="card">
+    <view class="ab-sec-title">我们在做什么</view>
+    <view class="txt-muted">
+      很多孩子刷了不少题，成绩却一直卡在中等分——核心原因是只看了标准答案的“成品步骤”，却没练过第一步怎么看清条件、怎么想到正确思路。
+    </view>
+    <view class="txt-muted" style="margin-top: 14rpx;">
+      「学数学不」把初一至高三最容易反复丢分的高频题型，统一拆成「先看清 → 再选路 → 要走稳」三步，帮孩子找出真正卡住的地方，也让家长不用自己会做题就能轻松陪学提问。
+    </view>
+    <view class="btn-outline" style="margin-top: 22rpx; height: 78rpx;" hover-class="btn-hover" bindtap="goGuide">
+      查看完整使用指南 ›
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="ab-ops" style="margin-top: 0;">
+      <button class="btn-reset btn-gold ab-btn" open-type="share" hover-class="btn-hover">转发给需要的家长</button>
+      <button class="btn-reset btn-outline ab-btn" open-type="feedback" hover-class="btn-hover">意见反馈 / 建议补充题型</button>
+    </view>
+  </view>
+
+  <view class="ab-links">
+    <text class="ab-link" bindtap="goPrivacy">隐私协议</text>
+    <text class="ab-sep">·</text>
+    <text class="ab-link" bindtap="goTerms">用户协议</text>
+  </view>
+  <view class="ab-ver">学数学不错题速查 v{{version}}</view>
+</view>

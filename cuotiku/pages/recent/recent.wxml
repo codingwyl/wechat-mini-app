@@ -1,4 +1,17 @@
-<view wx:if="{{!list.length}}" class="empty">还没有内容，去速查页挑一张卡吧。</view>
-<view wx:for="{{list}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="open">
-<text class="tag">{{item.grade}}</text><text class="tag gold">{{item.mechanism}}</text>
-<view class="title">{{item.title}}</view><view class="muted">{{item.signal}}</view></view>
+<view class="page-root fs-{{fontLevel}}">
+  <view wx:if="{{!list.length}}" class="empty-box">
+    <view class="empty-icon">◷</view>
+    <view class="empty-title">还没有浏览记录</view>
+    <view class="empty-desc">打开任意一张错题卡后，会自动记录在这里方便回看。</view>
+  </view>
+  <view wx:for="{{list}}" wx:key="id" class="card f-card {{item.mechCls}} card-press" hover-class="card-press-hover" data-id="{{item.id}}" bindtap="open">
+    <view class="mech-bar mech-bar-fill"></view>
+    <view class="f-meta">
+      <text class="badge badge-grade">{{item.grade}}</text>
+      <text class="badge badge-mech">{{item.mechLabel}}</text>
+      <text class="txt-xs">{{item.chapter}}</text>
+    </view>
+    <view class="f-title">{{item.title}}</view>
+    <view class="txt-xs f-sig"><math-text text="{{item.signal}}"></math-text></view>
+  </view>
+</view>

@@ -1,0 +1,51 @@
+.wg-official {
+  margin: 0 24rpx 16rpx;
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.wg-card {
+  background: var(--surface);
+  border: 1rpx solid var(--gold-border);
+  border-left: 8rpx solid var(--gold);
+  padding: 24rpx 26rpx;
+}
+
+.wg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 10rpx;
+}
+
+.wg-badge {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 1rpx;
+}
+
+.wg-copy-btn {
+  flex-shrink: 0;
+  padding: 8rpx 20rpx;
+  border-radius: var(--r-pill);
+  background: var(--gold);
+  color: #ffffff;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.wg-title {
+  font-size: var(--fs-md);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.38;
+}
+
+.wg-desc {
+  margin-top: 8rpx;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  line-height: 1.6;
+}

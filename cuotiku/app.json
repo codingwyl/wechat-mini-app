@@ -1,49 +1,64 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/detail/detail",
-    "pages/favorites/favorites",
-    "pages/recent/recent",
     "pages/selfcheck/selfcheck",
     "pages/parent/parent",
+    "pages/me/me",
+    "pages/detail/detail",
+    "pages/guide/guide",
     "pages/about/about",
+    "pages/favorites/favorites",
+    "pages/recent/recent",
     "pages/privacy/privacy",
     "pages/terms/terms"
   ],
+  "usingComponents": {
+    "math-text": "/components/math-text/math-text",
+    "wechat-guide": "/components/wechat-guide/wechat-guide"
+  },
   "window": {
     "navigationBarTitleText": "学数学不错题速查",
-    "navigationBarBackgroundColor": "#10243e",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#f7f1e3"
+    "navigationBarBackgroundColor": "@navBg",
+    "navigationBarTextStyle": "@navTxtStyle",
+    "backgroundColor": "@bgColor",
+    "backgroundTextStyle": "@bgTxtStyle",
+    "backgroundColorTop": "@bgColorTop",
+    "backgroundColorBottom": "@bgColorBottom"
   },
   "tabBar": {
-    "color": "#8a7f68",
-    "selectedColor": "#c9972f",
-    "backgroundColor": "#fffdf6",
+    "color": "@tabFontColor",
+    "selectedColor": "@tabSelectedColor",
+    "backgroundColor": "@tabBgColor",
+    "borderStyle": "@tabBorderStyle",
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "速查"
+        "text": "查错题",
+        "iconPath": "@iconSearch",
+        "selectedIconPath": "@iconSearchActive"
       },
       {
         "pagePath": "pages/selfcheck/selfcheck",
-        "text": "考前自查"
+        "text": "考前自测",
+        "iconPath": "@iconCheck",
+        "selectedIconPath": "@iconCheckActive"
       },
       {
         "pagePath": "pages/parent/parent",
-        "text": "家长提问"
+        "text": "家长提问",
+        "iconPath": "@iconParent",
+        "selectedIconPath": "@iconParentActive"
       },
       {
-        "pagePath": "pages/favorites/favorites",
-        "text": "收藏"
-      },
-      {
-        "pagePath": "pages/about/about",
-        "text": "关于"
+        "pagePath": "pages/me/me",
+        "text": "我的",
+        "iconPath": "@iconMe",
+        "selectedIconPath": "@iconMeActive"
       }
     ]
   },
   "sitemapLocation": "sitemap.json",
   "darkmode": true,
-  "themeLocation": "theme.json"
+  "themeLocation": "theme.json",
+  "style": "v2"
 }

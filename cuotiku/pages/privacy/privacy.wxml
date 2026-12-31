@@ -1,1 +1,10 @@
-<view class="card safe"><view class="title">隐私协议</view><view>本小程序不收集、不上传任何个人信息。收藏、最近浏览、检查清单、身份选择和字号设置仅保存在您的手机本地存储中，删除小程序即清除。我们不获取您的微信昵称、头像、手机号或位置。意见反馈通过微信官方反馈功能提交，由微信平台处理。</view><view class="muted">更新日期：2026年12月31日</view></view>
+<view class="page-root fs-{{fontLevel}}">
+  <view class="card doc-card">
+    <view class="doc-title">隐私协议</view>
+    <view class="doc-p">本小程序为纯本地离线学习工具，不收集、不上传任何个人信息，不发起用户行为追踪。</view>
+    <view class="doc-p">您的身份与年级偏好、我的错题标记与三刷进度、薄弱回炉记录、收藏、最近浏览、检查清单打钩及护眼字号设置，全部仅保存在您的手机本地存储（Local Storage）中，删除小程序或清理微信缓存即清除。</view>
+    <view class="doc-p">本小程序不获取您的微信昵称、头像、手机号、通讯录或地理位置信息。</view>
+    <view class="doc-p">如您主动使用「意见反馈」功能，相关信息通过微信官方反馈通道提交并由微信平台处理。</view>
+    <view class="doc-meta">更新日期：2026年12月31日</view>
+  </view>
+</view>

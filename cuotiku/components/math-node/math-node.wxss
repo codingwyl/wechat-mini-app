@@ -1,0 +1,239 @@
+/* ==========================================================================
+   math-node v1.4.1 — 标准行内格式化上下文（彻底修复分数/顶标/上下标/根号基线）
+   ========================================================================== */
+
+.mn-row,
+.mn-inline {
+  display: inline;
+}
+
+.mn-var {
+  font-style: italic;
+  padding-right: 1rpx;
+}
+
+.mn-num {
+  font-style: normal;
+}
+
+.mn-func {
+  font-style: normal;
+  padding: 0 5rpx;
+}
+
+.mn-bigop {
+  font-style: normal;
+  font-size: 1.15em;
+  line-height: 1;
+  padding-right: 3rpx;
+  vertical-align: -0.05em;
+}
+
+.mn-op {
+  font-style: normal;
+}
+
+.mn-op-sp {
+  padding: 0 5rpx;
+}
+
+.mn-prime {
+  font-style: normal;
+  font-size: 0.95em;
+  margin-left: 1rpx;
+}
+
+.mn-space {
+  display: inline-block;
+  width: 6rpx;
+}
+
+.mn-txt {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-style: normal;
+  font-size: 0.90em;
+}
+
+/* 自适应大小括号 \left( ... \right) */
+.mn-fence {
+  display: inline;
+}
+
+.mn-fence-tall-wrap {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 2rpx;
+}
+
+.mn-fence-delim {
+  font-style: normal;
+  line-height: 1;
+}
+
+.mn-fence-tall {
+  display: inline-block;
+  font-size: 1.1em;
+  transform: scale(0.95, 1.85);
+  padding: 0 3rpx;
+  font-weight: 300;
+}
+
+/* 竖排真分数：在标准 inline 上下文中，vertical-align: middle 精准对齐数学中轴！ */
+.mn-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 6rpx 5rpx;
+  line-height: 1.15;
+}
+
+.mn-frac-num {
+  font-size: 0.78em;
+  padding: 0 6rpx 4rpx;
+  line-height: 1.2;
+}
+
+.mn-frac-bar {
+  width: 100%;
+  min-width: 24rpx;
+  height: 2rpx;
+  background-color: currentColor;
+  opacity: 0.88;
+}
+
+.mn-frac-den {
+  font-size: 0.78em;
+  padding: 6rpx 6rpx 0;
+  line-height: 1.2;
+}
+
+/* 无缝焊接真根号：mask-image 矢量钩顶角落在 y=0 与 border-top 无缝焊接，完美跟随明暗主题 */
+.mn-sqrt {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: baseline;
+  margin: 2rpx 4rpx 0;
+}
+
+.mn-sqrt-has-idx {
+  padding-left: 0.44em;
+}
+
+.mn-sqrt-idx {
+  position: absolute;
+  left: 0;
+  top: 0.04em;
+  font-size: 0.60em;
+  line-height: 1;
+  margin: 0;
+}
+
+.mn-sqrt-hook {
+  width: 0.56em;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 24' preserveAspectRatio='none'%3E%3Cpath d='M0.5 14 L3.2 12.2 L5.8 22.2 L11.5 0.6 L12 0.6 L12 2.2 L6.6 24 L5.0 24 L2.4 13.8 L0.8 15 Z' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 24' preserveAspectRatio='none'%3E%3Cpath d='M0.5 14 L3.2 12.2 L5.8 22.2 L11.5 0.6 L12 0.6 L12 2.2 L6.6 24 L5.0 24 L2.4 13.8 L0.8 15 Z' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.mn-sqrt-body {
+  border-top: 2rpx solid currentColor;
+  padding: 5rpx 6rpx 0 4rpx;
+  line-height: 1.2;
+}
+
+/* 顶标 \bar / \hat / \vec：仅主字母参与基线流，顶标绝对定位绝不拉低基线 */
+.mn-accent {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  margin: 0 2rpx;
+}
+
+.mn-acc-body {
+  display: inline;
+  line-height: 1.15;
+}
+
+.mn-acc-bar-body {
+  display: inline-block;
+  border-top: 2rpx solid currentColor;
+  padding-top: 2rpx;
+  line-height: 1.05;
+}
+
+.mn-acc-hat,
+.mn-acc-vec {
+  padding-top: 0.24em;
+}
+
+.mn-acc-mark {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-style: normal;
+  line-height: 1;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.mn-acc-hat-mark {
+  top: -0.02em;
+  font-size: 0.88em;
+}
+
+.mn-acc-vec-mark {
+  top: -0.04em;
+  font-size: 0.62em;
+}
+
+/* 上下标：在标准行内流中精准定位 */
+.mn-script {
+  display: inline;
+  white-space: nowrap;
+}
+
+.mn-sup {
+  display: inline-block;
+  font-size: 0.72em;
+  line-height: 1;
+  vertical-align: 0.42em;
+  margin-left: 1rpx;
+}
+
+.mn-sub {
+  display: inline-block;
+  font-size: 0.72em;
+  line-height: 1;
+  vertical-align: -0.22em;
+  margin-left: 1rpx;
+}
+
+/* 同时上下标（x_1^2 / \cos^2\alpha）：vertical-align: middle 精准贴齐主字母右侧上下角 */
+.mn-supsub {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  vertical-align: middle;
+  font-size: 0.64em;
+  line-height: 0.96;
+  margin-left: 2rpx;
+  margin-right: 2rpx;
+}
+
+.mn-ss-sup {
+  transform: translateY(-0.14em);
+}
+
+.mn-ss-sub {
+  transform: translateY(0.16em);
+}

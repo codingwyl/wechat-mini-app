@@ -1,0 +1,212 @@
+.gd-hero {
+  padding: 32rpx 30rpx 36rpx;
+  border-bottom: 4rpx solid var(--gold);
+}
+
+.gd-kicker {
+  font-size: var(--fs-xs);
+  color: var(--gold-bright);
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.gd-title {
+  margin-top: 10rpx;
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  color: var(--hero-ink);
+  line-height: 1.3;
+}
+
+.gd-sub {
+  margin-top: 12rpx;
+  font-size: var(--fs-sm);
+  color: var(--hero-muted);
+  line-height: 1.6;
+}
+
+.gd-sec-title {
+  font-size: var(--fs-md);
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 18rpx;
+}
+
+.gd-intro {
+  margin-bottom: 16rpx;
+}
+
+.cmp-box {
+  padding: 20rpx 22rpx;
+  border-radius: var(--r-sm);
+  margin-bottom: 16rpx;
+}
+
+.cmp-bad {
+  background: var(--surface-alt);
+  border: 1rpx solid var(--line);
+}
+
+.cmp-good {
+  background: var(--check-bg);
+  border: 1rpx solid var(--check-border);
+  margin-bottom: 0;
+}
+
+.cmp-tag {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  margin-bottom: 10rpx;
+}
+
+.cmp-tag-bad {
+  background: var(--route-bg);
+  color: var(--route);
+}
+
+.cmp-tag-good {
+  background: var(--check);
+  color: #ffffff;
+}
+
+.cmp-txt {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+
+.val-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.val-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+}
+
+.val-dot {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: var(--check);
+  color: #ffffff;
+  font-size: 22rpx;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.val-body {
+  flex: 1;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.val-strong {
+  font-weight: 800;
+}
+
+/* 场景卡 */
+.scene-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14rpx;
+  padding: 20rpx;
+  border-radius: var(--r-sm);
+  background: var(--surface-alt);
+  border: 1rpx solid var(--line);
+  margin-bottom: 14rpx;
+}
+
+.scene-last {
+  margin-bottom: 0;
+}
+
+.sc-left {
+  flex: 1;
+}
+
+.sc-head {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 8rpx;
+}
+
+.sc-num {
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  background: var(--see-bg);
+  color: var(--see);
+  font-size: 20rpx;
+  font-weight: 800;
+}
+
+.sc-num-gold {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.sc-num-green {
+  background: var(--check-bg);
+  color: var(--check);
+}
+
+.sc-name {
+  font-size: var(--fs-base);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.sc-desc {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.sc-arrow {
+  flex-shrink: 0;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--gold);
+}
+
+/* 三步解题法 */
+.step-card {
+  padding: 18rpx 20rpx;
+  border-radius: var(--r-sm);
+  margin-bottom: 14rpx;
+  border-left: 8rpx solid transparent;
+}
+
+.st-see { background: var(--see-bg); border-left-color: var(--see); }
+.st-route { background: var(--route-bg); border-left-color: var(--route); }
+.st-check { background: var(--check-bg); border-left-color: var(--check); margin-bottom: 0; }
+
+.st-k {
+  font-size: var(--fs-base);
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 6rpx;
+}
+
+.st-v {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+
+.gd-start-btn {
+  margin-top: 26rpx;
+}

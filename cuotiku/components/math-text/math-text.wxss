@@ -1,0 +1,15 @@
+.mt-flow {
+  display: inline;
+  word-break: break-word;
+}
+
+.mt-txt {
+  display: inline;
+}
+
+.mt-formula {
+  display: inline;
+  margin: 0 4rpx;
+  font-family: Georgia, "Times New Roman", "STSong", serif;
+  line-height: 1.5;
+}

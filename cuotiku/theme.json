@@ -1,10 +1,42 @@
 {
   "light": {
-    "navBg": "#10243e",
-    "bg": "#f7f1e3"
+    "navBg": "#132238",
+    "navTxtStyle": "white",
+    "bgColor": "#f4f0e8",
+    "bgTxtStyle": "dark",
+    "bgColorTop": "#132238",
+    "bgColorBottom": "#f4f0e8",
+    "tabFontColor": "#848d9a",
+    "tabSelectedColor": "#132238",
+    "tabBgColor": "#fffdf9",
+    "tabBorderStyle": "black",
+    "iconSearch": "assets/icons/search-light.png",
+    "iconSearchActive": "assets/icons/search-light-active.png",
+    "iconCheck": "assets/icons/selfcheck-light.png",
+    "iconCheckActive": "assets/icons/selfcheck-light-active.png",
+    "iconParent": "assets/icons/parent-light.png",
+    "iconParentActive": "assets/icons/parent-light-active.png",
+    "iconMe": "assets/icons/me-light.png",
+    "iconMeActive": "assets/icons/me-light-active.png"
   },
   "dark": {
-    "navBg": "#0d1b2e",
-    "bg": "#0d1b2e"
+    "navBg": "#0c1524",
+    "navTxtStyle": "white",
+    "bgColor": "#0e1726",
+    "bgTxtStyle": "light",
+    "bgColorTop": "#0c1524",
+    "bgColorBottom": "#0e1726",
+    "tabFontColor": "#7a899e",
+    "tabSelectedColor": "#e8b454",
+    "tabBgColor": "#131f31",
+    "tabBorderStyle": "white",
+    "iconSearch": "assets/icons/search-dark.png",
+    "iconSearchActive": "assets/icons/search-dark-active.png",
+    "iconCheck": "assets/icons/selfcheck-dark.png",
+    "iconCheckActive": "assets/icons/selfcheck-dark-active.png",
+    "iconParent": "assets/icons/parent-dark.png",
+    "iconParentActive": "assets/icons/parent-dark-active.png",
+    "iconMe": "assets/icons/me-dark.png",
+    "iconMeActive": "assets/icons/me-dark-active.png"
   }
 }

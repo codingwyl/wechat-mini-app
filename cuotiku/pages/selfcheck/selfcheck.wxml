@@ -1,9 +1,262 @@
-<view class="card"><view class="muted">考前自查 {{i+1}}/{{total}} · 已说出 {{known}} 张</view>
-<text class="tag">{{c.grade}}</text><text class="tag gold">{{c.mechanism}}</text>
-<view class="title">{{c.title}}</view><view>识别信号：{{c.signal}}</view>
-<view class="ask">先别看答案：这道题第一步做什么？说出来再揭晓。</view>
-<button wx:if="{{!show}}" class="btn" bindtap="reveal">揭晓第一步</button>
-<view wx:else><view class="ans">第一步：{{c.check.steps[0]}}</view><view class="muted">选路依据：{{c.route.basis}}</view>
-<view class="ops"><button class="btn" data-ok="1" bindtap="next">说出来了</button>
-<button class="btn ghost" data-ok="0" bindtap="next">没说出</button></view>
-<view class="link" bindtap="open">看完整三层卡 ›</view></view></view>
+<view class="page-root fs-{{fontLevel}}">
+  <!-- 紧凑格纹头 -->
+  <view class="grid-hero sc-hero">
+    <view class="sc-hero-top">
+      <view>
+        <view class="sc-title">考前自测</view>
+        <view class="sc-sub">轻点翻卡 · 右滑说出了 · 左滑稍后巩固</view>
+      </view>
+      <view class="mode-pill" bindtap="toggleQuickMode" hover-class="btn-hover">
+        <text>{{quickMode ? '随机10题' : '顺序全测'}}</text>
+      </view>
+    </view>
+
+    <!-- 范围切换胶囊 -->
+    <scroll-view scroll-x class="scope-scroll">
+      <view class="scope-track">
+        <view class="s-chip {{scope === 'grade' ? 's-chip-on' : ''}}" data-scope="grade" bindtap="pickScope">按年级</view>
+        <view class="s-chip {{scope === 'weak' ? 's-chip-on' : ''}}" data-scope="weak" bindtap="pickScope">
+          待巩固{{weakCount > 0 ? '(' + weakCount + ')' : ''}}
+        </view>
+        <view class="s-chip {{scope === 'mistakes' ? 's-chip-on' : ''}}" data-scope="mistakes" bindtap="pickScope">
+          错题本{{activeMistakeCount > 0 ? '(' + activeMistakeCount + ')' : ''}}
+        </view>
+        <view class="s-chip {{scope === 'favs' ? 's-chip-on' : ''}}" data-scope="favs" bindtap="pickScope">
+          收藏{{favCount > 0 ? '(' + favCount + ')' : ''}}
+        </view>
+        <view class="s-chip {{scope === 'all' ? 's-chip-on' : ''}}" data-scope="all" bindtap="pickScope">全部</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 年级快选条 -->
+  <view wx:if="{{scope === 'grade' || scope === 'all'}}" class="grade-bar">
+    <scroll-view scroll-x class="grade-scroll">
+      <view class="grade-track">
+        <view
+          wx:for="{{grades}}"
+          wx:key="*this"
+          class="g-chip {{(scope === 'all' && item === '全部') || (scope === 'grade' && selectedGrade === item) ? 'g-chip-on' : ''}}"
+          data-v="{{item}}"
+          bindtap="pickGrade"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 定向突击条 -->
+  <view wx:if="{{scope === 'mech' && selectedMechLabel}}" class="mech-banner">
+    <text>专项巩固：{{selectedMechLabel}}（共 {{deck.length}} 题）</text>
+    <text class="mech-clear" data-scope="grade" bindtap="pickScope">切回按年级</text>
+  </view>
+
+  <!-- 空牌组状态 -->
+  <view wx:if="{{!deck.length}}" class="empty-box">
+    <view class="empty-icon">✓</view>
+    <view class="empty-title">
+      {{scope === 'weak' ? '目前没有待巩固的薄弱题' : scope === 'mistakes' ? '错题本里还没有待巩固的题' : '这个分组暂时是空的'}}
+    </view>
+    <view class="empty-desc">
+      {{scope === 'weak' ? '状态很稳！按年级随机抽 10 题快测，查查有没有漏网之鱼。' : '在错题卡里点「加入错题本」，或者先按年级抽测，卡壳的题会自动汇集到这里。'}}
+    </view>
+    <view class="btn-primary empty-action" hover-class="btn-hover" data-scope="grade" bindtap="pickScope">
+      按年级抽 10 题快测
+    </view>
+  </view>
+
+  <!-- 结算报告卡 -->
+  <view wx:elif="{{finished}}" class="card summary-card">
+    <view class="sum-badge">本轮自测完成</view>
+    <view class="sum-score mono-num">{{accuracyPct}}<text class="sum-unit">%</text></view>
+    <view class="sum-caption">
+      独立说出第一步 {{sessionKnown}} / {{deck.length}} 题{{sessionMastered > 0 ? ' · 新掌握 ' + sessionMastered + ' 题' : ''}}
+    </view>
+
+    <view class="sum-grid">
+      <view class="sum-cell">
+        <view class="sum-num num-ok mono-num">{{sessionKnown}}</view>
+        <view class="txt-xs">说出来了</view>
+      </view>
+      <view class="sum-cell">
+        <view class="sum-num num-miss mono-num">{{sessionMissed}}</view>
+        <view class="txt-xs">待巩固</view>
+      </view>
+      <view class="sum-cell">
+        <view class="sum-num num-gold mono-num">{{sessionMastered}}</view>
+        <view class="txt-xs">已掌握</view>
+      </view>
+    </view>
+
+    <view wx:if="{{sessionMissedCards.length}}" class="missed-box">
+      <view class="missed-title">刚才卡壳的 {{sessionMissedCards.length}} 道题（考前优先再过一遍）</view>
+      <view
+        wx:for="{{sessionMissedCards}}"
+        wx:key="id"
+        class="missed-row"
+        data-id="{{item.id}}"
+        bindtap="openDetail"
+      >
+        <view class="missed-main">
+          <text class="missed-name">{{item.grade}} · {{item.title}}</text>
+          <view class="missed-bp">⚡ <math-text text="{{item.breakpoint}}"></math-text></view>
+        </view>
+        <text class="missed-go">看解析 ›</text>
+      </view>
+    </view>
+
+    <view class="sum-ops">
+      <view wx:if="{{sessionMissedCards.length}}" class="btn-gold sum-btn" hover-class="btn-hover" bindtap="drillMissedNow">
+        立刻重测这 {{sessionMissedCards.length}} 道卡壳题
+      </view>
+      <view class="btn-primary sum-btn" hover-class="btn-hover" bindtap="restartDeck">
+        再来一轮
+      </view>
+      <view wx:if="{{canUndo}}" class="sum-undo" bindtap="undoLast">↩ 撤回上一张</view>
+    </view>
+  </view>
+
+  <!-- 实体 3 层叠牌舞台 -->
+  <block wx:else>
+    <!-- 顶部进度条 + 迷你三叠计数 + 撤回按钮 -->
+    <view class="deck-top-bar">
+      <view class="dtb-left">
+        <text class="dtb-idx mono-num">{{idx + 1}} / {{deck.length}}</text>
+        <view class="stack-pills">
+          <view class="sp-pill sp-ok {{pulseStack === 'known' ? 'sp-pulse' : ''}}">✓ {{sessionKnown}}</view>
+          <view class="sp-pill sp-miss {{pulseStack === 'weak' ? 'sp-pulse' : ''}}">↻ {{sessionMissed}}</view>
+        </view>
+      </view>
+      <view wx:if="{{canUndo}}" class="undo-btn" bindtap="undoLast" hover-class="btn-hover">↩ 撤回</view>
+      <text wx:else class="txt-xs">今日已测 {{todayChecked}} 题</text>
+    </view>
+
+    <view class="prog-track-wrap">
+      <view class="prog-track">
+        <view class="prog-fill" style="width: {{progressPct}}%;"></view>
+      </view>
+    </view>
+
+    <!-- 3 层实体纸卡堆叠区 -->
+    <view class="deck-stage" wx:if="{{currentCard}}">
+      <!-- 底层牌 2 -->
+      <view wx:if="{{remainingCount >= 3}}" class="deck-under deck-under-2"></view>
+      <!-- 底层牌 1（随拖拽平滑上浮） -->
+      <view wx:if="{{remainingCount >= 2}}" class="deck-under deck-under-1" style="{{under1Style}}"></view>
+
+      <!-- 顶层实体卡片（支持 1:1 拖拽 + 3D 翻面 + 倾斜印章） -->
+      <view
+        class="deck-top {{currentMechCls}}"
+        style="{{cardStyle}}"
+        bindtouchstart="onCardTouchStart"
+        bindtouchmove="onCardTouchMove"
+        bindtouchend="onCardTouchEnd"
+      >
+        <!-- 动态手势染色遮罩 -->
+        <view class="swipe-tint tint-right" style="opacity: {{tintRightOpacity}};"></view>
+        <view class="swipe-tint tint-left" style="opacity: {{tintLeftOpacity}};"></view>
+
+        <!-- 左右斜体实体印章 -->
+        <view
+          wx:if="{{stampDir === 'right'}}"
+          class="ink-stamp stamp-right"
+          style="opacity: {{stampOpacity}}; transform: rotate(-11deg) scale({{stampScale}});"
+        >✓ 说出来了</view>
+        <view
+          wx:if="{{stampDir === 'left'}}"
+          class="ink-stamp stamp-left"
+          style="opacity: {{stampOpacity}}; transform: rotate(11deg) scale({{stampScale}});"
+        >↻ 稍后巩固</view>
+
+        <!-- 3D 翻转容器 -->
+        <view class="card-3d-inner {{flipped ? 'is-flipped' : ''}}">
+          <!-- 正面：合卡想第一步 -->
+          <view class="card-face card-face-front">
+            <view class="mech-bar mech-bar-fill"></view>
+
+            <view class="fc-head">
+              <view class="fc-badges">
+                <text class="badge badge-grade">{{currentCard.grade}}</text>
+                <text class="badge badge-mech">{{currentMechLabel}}</text>
+                <text class="txt-xs">{{currentCard.chapter}}</text>
+              </view>
+              <text class="fc-no mono-num">#{{currentNo}}</text>
+            </view>
+
+            <view class="fc-body-center">
+              <view class="fc-title">{{currentCard.title}}</view>
+
+              <view class="fc-signal">
+                <view class="fc-signal-k">看到这类题面</view>
+                <view class="fc-signal-v"><math-text text="{{currentCard.signal}}"></math-text></view>
+              </view>
+
+              <view class="fc-think-box">
+                <view class="fc-think-t">先合上答案，心里说出两件事：</view>
+                <view class="fc-think-s">1. 第一步从哪下手？  2. 为什么这样想？</view>
+              </view>
+            </view>
+
+            <view class="fc-foot-hint">
+              <text class="flip-icon">⟲</text>
+              <text>轻点卡片翻面核对第一步</text>
+            </view>
+          </view>
+
+          <!-- 背面：揭晓第一步与最易卡住的地方 -->
+          <view class="card-face card-face-back">
+            <view class="mech-bar mech-bar-fill"></view>
+
+            <view class="fc-head">
+              <view class="fc-badges">
+                <text class="badge badge-check">答案面</text>
+                <text class="txt-xs">{{currentCard.title}}</text>
+              </view>
+              <text wx:if="{{currentIsWeak}}" class="fc-pill fc-pill-weak">待巩固</text>
+              <text wx:elif="{{currentMistakeStatus}}" class="fc-pill fc-pill-strike">{{currentMistakeStatus}}</text>
+            </view>
+
+            <scroll-view scroll-y class="fc-back-scroll">
+              <view class="ans-block ans-step">
+                <view class="ans-k">第一步起手</view>
+                <view class="ans-v-big"><math-text text="{{currentCard.check.steps[0]}}"></math-text></view>
+              </view>
+
+              <view class="ans-block ans-basis">
+                <view class="ans-k">为什么走这条路</view>
+                <view class="ans-v"><math-text text="{{currentCard.route.basis}}"></math-text></view>
+              </view>
+
+              <view class="ans-block ans-bp">
+                <view class="ans-k ans-k-red">⚡ 最容易卡住的地方</view>
+                <view class="ans-v"><math-text text="{{currentCard.route.breakpoint}}"></math-text></view>
+              </view>
+            </scroll-view>
+
+            <view
+              class="fc-back-foot"
+              catchtouchstart="stopBubble"
+              catchtouchmove="stopBubble"
+              catchtouchend="stopBubble"
+              catchtap="openDetail"
+            >
+              <text>查看完整三步解析（看清 · 选路 · 走稳） ›</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 拇指黄金操作区（1fr 104rpx 1fr，仿 Design Lounge 经典手感） -->
+    <view class="thumb-dock">
+      <view class="btn-danger-soft dock-side" hover-class="btn-hover" data-ok="0" bindtap="judge">
+        ← 稍后巩固
+      </view>
+      <view class="dock-flip {{flipped ? 'dock-flip-on' : ''}}" hover-class="btn-hover" bindtap="toggleFlip">
+        <text class="dock-flip-ic">⟲</text>
+      </view>
+      <view class="btn-success dock-side" hover-class="btn-hover" data-ok="1" bindtap="judge">
+        说出来了 →
+      </view>
+    </view>
+  </block>
+</view>

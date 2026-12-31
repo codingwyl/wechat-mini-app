@@ -14,6 +14,7 @@ miniprogram_npm/
 
 # === 微信开发者工具 ===
 project.config.json.bak
+project.private.config.json
 *.swp
 *.swo
 

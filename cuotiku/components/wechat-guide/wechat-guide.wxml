@@ -1,0 +1,15 @@
+<view class="wg-wrap">
+  <!-- 微信官方关注公众号组件：仅在合规扫码/下拉场景自动展示，其余场景自动无感隐藏 -->
+  <view wx:if="{{showOfficial}}" class="wg-official">
+    <official-account></official-account>
+  </view>
+
+  <view class="card wg-card">
+    <view class="wg-top">
+      <view class="wg-badge">{{kicker}}</view>
+      <view class="wg-copy-btn" bindtap="copyAccount" hover-class="btn-hover">复制公众号名</view>
+    </view>
+    <view class="wg-title">{{title}}</view>
+    <view class="wg-desc">{{desc}}</view>
+  </view>
+</view>
