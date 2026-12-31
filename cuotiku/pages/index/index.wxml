@@ -1,0 +1,14 @@
+<view wx:if="{{!identity}}" class="card"><view class="title">你是谁在用？</view><view class="muted">选一次，首页按你的身份推荐。只存本机。</view><button class="btn" data-v="parent" bindtap="chooseId">我是家长</button><button class="btn ghost" data-v="student" bindtap="chooseId">我是学生</button></view>
+<view wx:if="{{identity==='parent'}}" class="card" bindtap="goParent"><view class="title">家长入口：今晚这样问孩子 ›</view><view class="muted">大字提问引导，不代做</view></view>
+<view wx:if="{{identity==='student'}}" class="card" bindtap="goSelf"><view class="title">学生入口：考前自查 ›</view><view class="muted">遮住答案，先说第一步</view></view>
+<view class="hero"><view class="brand">@学数学不</view><view class="h1">错题速查库</view><view class="sub">粗心只是现象，先找第一次断点 · 共{{total}}张卡</view>
+<input class="search" placeholder="搜题型，如：一次函数、全等、符号" value="{{q}}" bindinput="input" confirm-type="search"/>
+</view>
+<view class="row"><text class="lab">年级</text><scroll-view scroll-x class="chips"><text wx:for="{{grades}}" wx:key="*this" class="chip {{grade===item?'on':''}}" data-v="{{item}}" bindtap="pickGrade">{{item}}</text></scroll-view></view>
+<view class="row"><text class="lab">失分</text><scroll-view scroll-x class="chips"><text wx:for="{{mechs}}" wx:key="*this" class="chip {{mech===item?'on':''}}" data-v="{{item}}" bindtap="pickMech">{{item}}</text></scroll-view></view>
+<view class="recent" bindtap="goRecent">最近浏览 ›</view><view class="recent" bindtap="cycleFont">字号：{{fontScale}}x 点我切换</view><view wx:if="{{identity}}" class="recent" bindtap="switchId">切换身份</view>
+<view wx:if="{{!list.length}}" class="empty">这个分类还在路上，敬请期待。先看看初一、初二的卡吧。</view>
+<view wx:for="{{list}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="open">
+ <view><text class="tag">{{item.grade}}</text><text class="tag gold">{{item.mechanism}}</text><text class="muted">{{item.chapter}}</text></view>
+ <view class="title">{{item.title}}</view><view class="muted">识别信号：{{item.signal}}</view>
+</view>

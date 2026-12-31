@@ -1,0 +1,49 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/favorites/favorites",
+    "pages/recent/recent",
+    "pages/selfcheck/selfcheck",
+    "pages/parent/parent",
+    "pages/about/about",
+    "pages/privacy/privacy",
+    "pages/terms/terms"
+  ],
+  "window": {
+    "navigationBarTitleText": "学数学不错题速查",
+    "navigationBarBackgroundColor": "#10243e",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f7f1e3"
+  },
+  "tabBar": {
+    "color": "#8a7f68",
+    "selectedColor": "#c9972f",
+    "backgroundColor": "#fffdf6",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "速查"
+      },
+      {
+        "pagePath": "pages/selfcheck/selfcheck",
+        "text": "考前自查"
+      },
+      {
+        "pagePath": "pages/parent/parent",
+        "text": "家长提问"
+      },
+      {
+        "pagePath": "pages/favorites/favorites",
+        "text": "收藏"
+      },
+      {
+        "pagePath": "pages/about/about",
+        "text": "关于"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "darkmode": true,
+  "themeLocation": "theme.json"
+}

@@ -1,0 +1,8 @@
+.hero{background:#10243e;color:#fff;padding:36rpx 32rpx 30rpx;border-bottom:6rpx solid #c9972f}
+.brand{color:#f2c14e;font-size:28rpx}.h1{font-size:56rpx;font-weight:800;margin:6rpx 0}.sub{color:#d8e2f0;font-size:28rpx}
+.search{background:#fffdf6;border-radius:999rpx;padding:20rpx 30rpx;margin-top:24rpx;color:#10243e;font-size:32rpx}
+.row{display:flex;align-items:center;padding:14rpx 24rpx 0}.lab{font-weight:700;margin-right:16rpx;flex:none}
+.chips{white-space:nowrap}.chip{display:inline-block;background:#fffdf6;border:2rpx solid #e5d9bd;border-radius:999rpx;padding:8rpx 26rpx;margin-right:14rpx;font-size:28rpx}
+.chip.on{background:#10243e;color:#f2c14e;border-color:#10243e}
+.recent{text-align:right;padding:16rpx 32rpx 0;color:#c9972f;font-size:28rpx}
+.empty{text-align:center;color:#8a7f68;padding:80rpx 40rpx}

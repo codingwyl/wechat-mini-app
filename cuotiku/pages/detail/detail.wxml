@@ -1,0 +1,21 @@
+<view wx:if="{{c}}">
+<view class="card"><text class="tag">{{c.grade}}</text><text class="tag gold">{{c.mechanism}}</text><text class="muted">{{c.chapter}}</text>
+<view class="title">{{c.title}}</view><view class="signal">识别信号：{{c.signal}}</view></view>
+<view class="card"><view class="layer">第一层 · 看清</view>
+<view><text class="k">显性条件</text>{{c.see.explicit}}</view>
+<view><text class="k">隐含潜台词</text>{{c.see.implicit}}</view>
+<view><text class="k">目标拆解</text>{{c.see.goal}}</view></view>
+<view class="card"><view class="layer">第二层 · 选路</view>
+<view><text class="k">选路依据</text>{{c.route.basis}}</view>
+<view><text class="k">误路排除</text>{{c.route.wrong}}</view>
+<view><text class="k">第一次断点</text>{{c.route.breakpoint}}</view></view>
+<view class="card"><view class="layer">第三层 · 质检</view>
+<view class="k2">步骤骨架</view><view wx:for="{{c.check.steps}}" wx:key="*this">{{index+1}}. {{item}}</view>
+<view><text class="k">验证动作</text>{{c.check.verify}}</view>
+<view class="k2">检查清单（点一下打钩）</view>
+<view wx:for="{{c.check.checklist}}" wx:key="*this" class="chk" data-i="{{index}}" bindtap="toggleCheck"><text class="box">{{checks[index]?'✓':'○'}}</text>{{item}}</view>
+<view><text class="k">迁移边界</text>{{c.check.boundary}}</view></view>
+<view class="card action"><view class="layer">今晚小动作</view><view>{{c.action}}</view></view>
+<view class="ops"><button class="btn {{fav?'ghost':''}}" bindtap="toggleFav">{{fav?'已收藏 ★':'收藏这张卡'}}</button>
+<button class="btn ghost" open-type="share">分享给家长</button></view>
+</view>

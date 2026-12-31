@@ -1,0 +1,1 @@
+.ask{margin:24rpx 0;font-weight:700}.ans{font-size:38rpx;font-weight:800;color:#c9972f;margin:20rpx 0}.ops{display:flex;gap:20rpx;margin-top:24rpx}.ops button{flex:1}.link{text-align:center;color:#c9972f;margin-top:24rpx}

@@ -1,0 +1,4 @@
+<view class="card tip"><view class="title">家长提问模式</view><view>不用会做题。孩子卡住时，照着问题问一句，引导他自己找断点，不代做。</view></view>
+<view wx:for="{{list}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="open">
+<text class="tag">{{item.grade}}</text><text class="muted">{{item.title}}</text>
+<view class="q">“{{item.question}}”</view></view>

@@ -1,0 +1,4 @@
+.signal{margin-top:10rpx;color:#8a5a00}.layer{font-size:36rpx;font-weight:800;color:#c9972f;margin-bottom:14rpx}
+.k{display:inline-block;font-weight:700;background:#f7f1e3;border-radius:10rpx;padding:2rpx 14rpx;margin:8rpx 14rpx 8rpx 0}
+.k2{font-weight:700;margin:16rpx 0 8rpx}.chk{padding:12rpx 0}.box{color:#c9972f;font-size:38rpx;margin-right:16rpx}
+.action{border-color:#c9972f}.ops{display:flex;gap:20rpx;margin:24rpx}.ops button{flex:1}

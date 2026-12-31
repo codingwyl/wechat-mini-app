@@ -1,0 +1,17 @@
+{
+  "desc": "学数学不错题速查 初中数学 易错题 家长辅导",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "pages/index/index"
+    },
+    {
+      "action": "allow",
+      "page": "pages/detail/detail"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/privacy/privacy"
+    }
+  ]
+}

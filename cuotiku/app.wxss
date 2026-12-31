@@ -1,0 +1,13 @@
+page{background:#f7f1e3;color:#10243e;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:32rpx;line-height:1.6}
+.card{background:#fffdf6;border:2rpx solid #e5d9bd;border-radius:20rpx;padding:28rpx;margin:20rpx 24rpx;box-shadow:0 4rpx 14rpx rgba(16,36,62,.06)}
+.tag{display:inline-block;background:#10243e;color:#f2c14e;border-radius:999rpx;padding:4rpx 18rpx;font-size:24rpx;margin-right:12rpx}
+.tag.gold{background:#f2c14e;color:#10243e}
+.title{font-size:40rpx;font-weight:700}
+.btn{background:#c9972f;color:#fff;border-radius:999rpx;font-size:32rpx;padding:10rpx 0}
+.btn.ghost{background:#fffdf6;color:#10243e;border:2rpx solid #c9972f}
+.muted{color:#8a7f68;font-size:28rpx}
+
+.safe{padding-bottom:env(safe-area-inset-bottom)}
+.font-lg{font-size:38rpx}.font-xl{font-size:44rpx}
+@media (prefers-color-scheme: dark){page{background:#0d1b2e;color:#f2ead8}.card{background:#16283f;border-color:#2c4562}.muted{color:#b8a888}.btn.ghost{background:#16283f;color:#f2ead8}}
+.empty{text-align:center;padding:80rpx 40rpx;color:#8a7f68}

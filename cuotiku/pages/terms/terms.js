@@ -1,0 +1,1 @@
+Page({onShareAppMessage(){return{title:"学数学不错题速查库",path:"/pages/index/index"}}})

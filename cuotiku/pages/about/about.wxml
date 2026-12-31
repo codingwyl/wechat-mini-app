@@ -1,0 +1,8 @@
+<view class="card"><view class="title">学数学不</view>
+<view>陪家长和学生把数学学明白：题型方法、学习方法、做题习惯，一次讲清一个卡点。</view>
+<view class="k2">三层解题框架</view><view>看清条件 → 选对路 → 质检打钩。粗心只是现象，先找第一次断点。</view>
+<view class="k2">更多内容</view><view>微信公众号搜索「学数学不」，有每日贴图、播客和文章。</view>
+<button class="btn" open-type="share">分享给需要的家长</button>
+<button class="btn ghost" open-type="feedback">意见反馈</button>
+<view class="k2" bindtap="goPrivacy">隐私协议 ›</view><view class="k2" bindtap="goTerms">用户协议 ›</view>
+<view class="muted">版本 1.1.0 · 数据 2026.12.31</view></view>

@@ -1,0 +1,9 @@
+<view class="card"><view class="muted">考前自查 {{i+1}}/{{total}} · 已说出 {{known}} 张</view>
+<text class="tag">{{c.grade}}</text><text class="tag gold">{{c.mechanism}}</text>
+<view class="title">{{c.title}}</view><view>识别信号：{{c.signal}}</view>
+<view class="ask">先别看答案：这道题第一步做什么？说出来再揭晓。</view>
+<button wx:if="{{!show}}" class="btn" bindtap="reveal">揭晓第一步</button>
+<view wx:else><view class="ans">第一步：{{c.check.steps[0]}}</view><view class="muted">选路依据：{{c.route.basis}}</view>
+<view class="ops"><button class="btn" data-ok="1" bindtap="next">说出来了</button>
+<button class="btn ghost" data-ok="0" bindtap="next">没说出</button></view>
+<view class="link" bindtap="open">看完整三层卡 ›</view></view></view>

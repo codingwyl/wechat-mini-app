@@ -1,0 +1,4 @@
+<view wx:if="{{!list.length}}" class="empty">还没有内容，去速查页挑一张卡吧。</view>
+<view wx:for="{{list}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="open">
+<text class="tag">{{item.grade}}</text><text class="tag gold">{{item.mechanism}}</text>
+<view class="title">{{item.title}}</view><view class="muted">{{item.signal}}</view></view>
